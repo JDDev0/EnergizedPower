@@ -97,8 +97,8 @@ dependencies {
 	compileOnlyApi "me.shedaniel:RoughlyEnoughItems-default-plugin-fabric:26.3.824"
 
     //JEI integration
-	compileOnly "mezz.jei:jei-26.3-common-api:31.1.0.13"
-	compileOnly "mezz.jei:jei-26.3-fabric-api:31.1.0.13"
+	compileOnly "mezz.jei:jei-26.3-common-api:31.17.0.109"
+	compileOnly "mezz.jei:jei-26.3-fabric-api:31.17.0.109"
 
 	// RRV integration
 	compileOnly "cc.cassian.rrv:reliable-recipe-viewer-fabric:8.11.3+26.3"
