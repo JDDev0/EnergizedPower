@@ -1,4 +1,4 @@
-// 1.21.1	2026-11-29T18:25:34.529002626	Energized Power/Recipes
+// 1.21.1	2026-11-29T21:57:40.596668973	Energized Power/Recipes
 309b74dcc62e568b76d9a9298db048a033a685aa data/energizedpower/advancement/recipes/crafting/tin_wire.json
 7a43eefa3caf1b7cecf3eabd30e18121d4bbd84b data/energizedpower/advancement/recipes/crafting/press_mold_maker.json
 89ff59d99ae9b8f7a6a0240d59dac2c2dd62cfda data/energizedpower/advancement/recipes/crafting/compressor.json
@@ -398,8 +398,8 @@ f926ef3e1629cf4c7f32898a92d10b6c38ab311d data/energizedpower/recipe/crafting/sol
 3d7f09739eb7e475f64a7fbddb160c11f482c7d7 data/energizedpower/advancement/recipes/crafting/energizing_speed_upgrade_module_3.json
 4ed8f78b5154effb19da70a8e15a95d3c9c52ab4 data/energizedpower/recipe/sawmill/acacia_planks_from_sawing_acacia_chest_boat.json
 4e6b390345e010610d217f766eb1da8c8838f1d1 data/energizedpower/recipe/crafting/advanced_uncharger.json
-9bce5b46461ba6161b3445f3e3970aadd3390f08 data/energizedpower/recipe/sawmill/sticks_from_sawing_bamboo_mosaic.json
 5f507ea8fce6ee9002a41ebc25d81fc5e9fecca7 data/energizedpower/recipe/sawmill/crimson_planks_from_sawing_crimson_pressure_plate.json
+9bce5b46461ba6161b3445f3e3970aadd3390f08 data/energizedpower/recipe/sawmill/sticks_from_sawing_bamboo_mosaic.json
 53f8d3038adea6a98a89e4414592542eea5d9432 data/energizedpower/recipe/crafting/tin_nugget.json
 ba895b1779239548f9730cb53323e51885c0e726 data/energizedpower/recipe/crafting/uhv_transformer_1_to_n.json
 d8941d2d4b64aeea1ace533ea3cca37973812406 data/energizedpower/recipe/crafting/battery_box.json
