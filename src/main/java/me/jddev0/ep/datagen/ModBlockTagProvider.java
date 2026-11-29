@@ -434,6 +434,16 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 add(EPBlocks.ADVANCED_ALLOY_BLOCK);
         buildTag(CommonBlockTags.STORAGE_BLOCKS_RAW_TIN).
                 add(EPBlocks.RAW_TIN_BLOCK);
+
+        buildTag(BlockTags.DRAGON_IMMUNE).
+                add(EPBlocks.CREATIVE_FLUID_TANK,
+                        EPBlocks.CREATIVE_ITEM_SILO,
+                        EPBlocks.CREATIVE_BATTERY_BOX);
+
+        buildTag(BlockTags.WITHER_IMMUNE).
+                add(EPBlocks.CREATIVE_FLUID_TANK,
+                        EPBlocks.CREATIVE_ITEM_SILO,
+                        EPBlocks.CREATIVE_BATTERY_BOX);
     }
 
     private TagBuilderFix buildTag(final TagKey<Block> tagKey) {
