@@ -1,5 +1,6 @@
 package me.jddev0.ep.block.entity;
 
+import me.jddev0.ep.block.EPBlockStateProperties;
 import me.jddev0.ep.block.entity.base.UpgradableEnergyStorageBlockEntity;
 import me.jddev0.ep.config.ModConfigs;
 import me.jddev0.ep.energy.EnergizedPowerEnergyStorage;
@@ -31,6 +32,8 @@ import java.util.*;
 public class HeatGeneratorBlockEntity extends UpgradableEnergyStorageBlockEntity<EnergizedPowerEnergyStorage>
         implements RedstoneOutput {
     public static final float ENERGY_PRODUCTION_MULTIPLIER = ModConfigs.COMMON_HEAT_GENERATOR_ENERGY_PRODUCTION_MULTIPLIER.getValue();
+
+    protected int timeoutOffState;
 
     public HeatGeneratorBlockEntity(BlockPos blockPos, BlockState blockState) {
         super(
@@ -126,6 +129,14 @@ public class HeatGeneratorBlockEntity extends UpgradableEnergyStorageBlockEntity
         if(level.isClientSide)
             return;
 
+        if(blockEntity.timeoutOffState > 0) {
+            blockEntity.timeoutOffState--;
+
+            if(blockEntity.timeoutOffState == 0) {
+                blockEntity.onEnergyProductionStoppedWithOffTimeout();
+            }
+        }
+
         List<RecipeHolder<HeatGeneratorRecipe>> recipes = level.getRecipeManager().getAllRecipesFor(HeatGeneratorRecipe.Type.INSTANCE);
 
         int productionSum = 0;
@@ -144,13 +155,38 @@ public class HeatGeneratorBlockEntity extends UpgradableEnergyStorageBlockEntity
         }
 
         if(productionSum > 0) {
+            blockEntity.timeoutOffState = 0;
+            blockEntity.onEnergyProductionStarted();
+
             productionSum = (int)(productionSum * ENERGY_PRODUCTION_MULTIPLIER *
                     blockEntity.upgradeModuleInventory.getModifierEffectProduct(UpgradeModuleModifier.ENERGY_PRODUCTION));
 
             blockEntity.energyStorage.setEnergy(Math.min(blockEntity.energyStorage.getCapacity(),
                     blockEntity.energyStorage.getEnergy() + productionSum));
+        }else {
+            if(blockEntity.timeoutOffState == 0) {
+                blockEntity.timeoutOffState = ModConfigs.COMMON_OFF_STATE_TIMEOUT.getValue();
+            }
+
+            blockEntity.onEnergyProductionStopped();
         }
 
         blockEntity.pushEnergyToOutputs(Direction.values());
+    }
+
+    protected void onEnergyProductionStarted() {
+        if(level.getBlockState(getBlockPos()).hasProperty(EPBlockStateProperties.WORKING) &&
+                !level.getBlockState(getBlockPos()).getValue(EPBlockStateProperties.WORKING)) {
+            level.setBlock(getBlockPos(), getBlockState().setValue(EPBlockStateProperties.WORKING, true), 3);
+        }
+    }
+
+    protected void onEnergyProductionStopped() {}
+
+    protected void onEnergyProductionStoppedWithOffTimeout() {
+        if(level.getBlockState(getBlockPos()).hasProperty(EPBlockStateProperties.WORKING) &&
+                level.getBlockState(getBlockPos()).getValue(EPBlockStateProperties.WORKING)) {
+            level.setBlock(getBlockPos(), getBlockState().setValue(EPBlockStateProperties.WORKING, false), 3);
+        }
     }
 }
