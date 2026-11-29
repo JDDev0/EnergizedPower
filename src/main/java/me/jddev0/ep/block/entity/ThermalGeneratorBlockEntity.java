@@ -1,5 +1,6 @@
 package me.jddev0.ep.block.entity;
 
+import me.jddev0.ep.block.EPBlockStateProperties;
 import me.jddev0.ep.block.ThermalGeneratorBlock;
 import me.jddev0.ep.block.base.HorizontallyOrientableWorkerMachineBlock;
 import me.jddev0.ep.block.entity.base.ConfigurableUpgradableFluidEnergyStorageBlockEntity;
@@ -39,6 +40,8 @@ public class ThermalGeneratorBlockEntity
     private static final int FLUID_SLOT_INPUT = 0;
 
     public static final double ENERGY_PRODUCTION_MULTIPLIER = ModConfigs.COMMON_THERMAL_GENERATOR_ENERGY_PRODUCTION_MULTIPLIER.getValue();
+
+    protected int timeoutOffState;
 
     public ThermalGeneratorBlockEntity(BlockPos blockPos, BlockState blockState) {
         super(
@@ -219,6 +222,14 @@ public class ThermalGeneratorBlockEntity
         if(level.isClientSide())
             return;
 
+        if(blockEntity.timeoutOffState > 0) {
+            blockEntity.timeoutOffState--;
+
+            if(blockEntity.timeoutOffState == 0) {
+                blockEntity.onEnergyProductionStoppedWithOffTimeout();
+            }
+        }
+
         if(blockEntity.redstoneMode.isActive(state.getValue(ThermalGeneratorBlock.POWERED)))
             tickRecipe(level, blockPos, state, blockEntity);
 
@@ -256,13 +267,46 @@ public class ThermalGeneratorBlockEntity
             //Re-calculate energy production (Prevents draining of not enough fluid)
             production = (long)(rawProduction * fluidAmount / 1000.);
 
-            try(Transaction transaction = Transaction.openOuter()) {
-                blockEntity.fluidStorage.extract(blockEntity.fluidStorage.getResource(0),
-                        FluidUtils.convertMilliBucketsToDroplets(fluidAmount), transaction);
+            if(production > 0) {
+                blockEntity.timeoutOffState = 0;
+                blockEntity.onEnergyProductionStarted();
 
-                blockEntity.energyStorage.insert(production, transaction);
-                transaction.commit();
+                try(Transaction transaction = Transaction.openOuter()) {
+                    blockEntity.fluidStorage.extract(blockEntity.fluidStorage.getResource(0),
+                            FluidUtils.convertMilliBucketsToDroplets(fluidAmount), transaction);
+
+                    blockEntity.energyStorage.insert(production, transaction);
+                    transaction.commit();
+                }
+            }else {
+                if(blockEntity.timeoutOffState == 0) {
+                    blockEntity.timeoutOffState = ModConfigs.COMMON_OFF_STATE_TIMEOUT.getValue();
+                }
+
+                blockEntity.onEnergyProductionStopped();
             }
+        }else {
+            if(blockEntity.timeoutOffState == 0) {
+                blockEntity.timeoutOffState = ModConfigs.COMMON_OFF_STATE_TIMEOUT.getValue();
+            }
+
+            blockEntity.onEnergyProductionStopped();
+        }
+    }
+
+    protected void onEnergyProductionStarted() {
+        if(level.getBlockState(getBlockPos()).hasProperty(EPBlockStateProperties.WORKING) &&
+                !level.getBlockState(getBlockPos()).getValue(EPBlockStateProperties.WORKING)) {
+            level.setBlock(getBlockPos(), getBlockState().setValue(EPBlockStateProperties.WORKING, true), 3);
+        }
+    }
+
+    protected void onEnergyProductionStopped() {}
+
+    protected void onEnergyProductionStoppedWithOffTimeout() {
+        if(level.getBlockState(getBlockPos()).hasProperty(EPBlockStateProperties.WORKING) &&
+                level.getBlockState(getBlockPos()).getValue(EPBlockStateProperties.WORKING)) {
+            level.setBlock(getBlockPos(), getBlockState().setValue(EPBlockStateProperties.WORKING, false), 3);
         }
     }
 }
