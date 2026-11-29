@@ -763,6 +763,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         ModelFile fluidTank = models().
                 getBuilder(blockId.getPath()).parent(fluidTankTemplate).
                 texture("particle", "#up").
+                texture("top", "#up") /* Fixes "unresolved texture references" warning message */.
                 texture("front", getBlockTexture(block, "_front")).
                 texture("side", getBlockTexture(block, "_side")).
                 texture("up", getBlockTexture(block, "_top")).

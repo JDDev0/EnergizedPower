@@ -5,6 +5,7 @@
     "interior": "energizedpower:block/creative_fluid_tank_interior",
     "particle": "#up",
     "side": "energizedpower:block/creative_fluid_tank_side",
+    "top": "#up",
     "up": "energizedpower:block/creative_fluid_tank_top"
   }
 }
