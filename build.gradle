@@ -162,7 +162,7 @@ dependencies {
     compileOnly "mezz.jei:jei-26.2-neoforge-api:30.0.0.1"
 
     // RRV integration
-    compileOnly "cc.cassian.rrv:reliable-recipe-viewer-neoforge:8.11.3+26.2"
+    compileOnly "cc.cassian.rrv:reliable-recipe-viewer-neoforge:9.0.0+26.2"
 
     // EMI integration
     //TODO re-enable
