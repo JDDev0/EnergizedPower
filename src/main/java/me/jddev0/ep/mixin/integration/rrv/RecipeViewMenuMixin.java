@@ -19,8 +19,8 @@ public abstract class RecipeViewMenuMixin {
     @Shadow
     private Screen parentScreen;
 
-    @Inject(method = "checkMatchingContent", at = @At(value = "NEW",
-            target = "Lcc/cassian/rrv/common/recipe/inventory/RecipeViewMenu$SlotFillContext;"), cancellable = true)
+    @Inject(method = "checkMatchingContent", at = @At(value = "INVOKE",
+            target = "Ljava/util/List;get(I)Ljava/lang/Object;", ordinal = 1), cancellable = true)
     private void injectCheckMatchingContent(int displayId, CallbackInfoReturnable<RecipeTransferData> cri, @Local ReliableClientRecipe currentLooking) {
         if(currentLooking instanceof EPExtendedReliableClientRecipe epExtendedReliableClientRecipe &&
                 epExtendedReliableClientRecipe.energizedpower$ignoreRecipeRequirementsForTransfer(parentScreen)) {
