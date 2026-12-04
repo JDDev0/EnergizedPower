@@ -101,7 +101,7 @@ dependencies {
 	compileOnly "mezz.jei:jei-26.3-fabric-api:31.17.0.109"
 
 	// RRV integration
-	compileOnly "cc.cassian.rrv:reliable-recipe-viewer-fabric:8.11.3+26.3"
+	compileOnly "cc.cassian.rrv:reliable-recipe-viewer-fabric:9.0.0+26.3"
 
 	// EMI integration
 	//TODO re-enable
