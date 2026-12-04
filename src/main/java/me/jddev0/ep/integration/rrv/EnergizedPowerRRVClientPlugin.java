@@ -3,9 +3,17 @@ package me.jddev0.ep.integration.rrv;
 import cc.cassian.rrv.api.ReliableRecipeViewerClientPlugin;
 import cc.cassian.rrv.api.recipe.ItemView;
 import cc.cassian.rrv.client.recipe.ClientRecipeManager;
+import cc.cassian.rrv.common.builtin.blasting.BlastingClientRecipeType;
+import cc.cassian.rrv.common.builtin.burning.BurningClientRecipeType;
 import cc.cassian.rrv.common.builtin.crafting.CraftingClientRecipe;
+import cc.cassian.rrv.common.builtin.crafting.CraftingClientRecipeType;
+import cc.cassian.rrv.common.builtin.smelting.SmeltingClientRecipeType;
+import cc.cassian.rrv.common.builtin.smoking.SmokingClientRecipeType;
+import cc.cassian.rrv.common.builtin.stonecutting.StonecutterClientRecipeType;
 import me.jddev0.ep.api.EPAPI;
+import me.jddev0.ep.block.EPBlocks;
 import me.jddev0.ep.item.EPItems;
+import me.jddev0.ep.mixin.integration.rrv.recipe.StonecutterClientRecipeTypeMixin;
 import me.jddev0.ep.recipe.EPRecipes;
 import me.jddev0.ep.recipe.FarmlandCraftingRecipe;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
@@ -90,6 +98,27 @@ public class EnergizedPowerRRVClientPlugin implements ReliableRecipeViewerClient
 
                 recipeList.add(new CraftingClientRecipe.Builder(craftingRecipe.id().identifier(), recipe).build());
             }
+
+            ItemView.addWorkstation(BlastingClientRecipeType.INSTANCE, new ItemStack(EPBlocks.POWERED_FURNACE_ITEM));
+            ItemView.addWorkstation(BlastingClientRecipeType.INSTANCE, new ItemStack(EPBlocks.ADVANCED_POWERED_FURNACE_ITEM));
+            ItemView.addWorkstation(BlastingClientRecipeType.INSTANCE, new ItemStack(EPBlocks.ELITE_POWERED_FURNACE_ITEM));
+
+            ItemView.addWorkstation(BurningClientRecipeType.INSTANCE, new ItemStack(EPBlocks.COAL_ENGINE_ITEM));
+            ItemView.addWorkstation(BurningClientRecipeType.INSTANCE, new ItemStack(EPItems.INVENTORY_COAL_ENGINE));
+
+            ItemView.addWorkstation(CraftingClientRecipeType.INSTANCE, new ItemStack(EPBlocks.AUTO_CRAFTER_ITEM));
+            ItemView.addWorkstation(CraftingClientRecipeType.INSTANCE, new ItemStack(EPBlocks.ADVANCED_AUTO_CRAFTER_ITEM));
+            ItemView.addWorkstation(CraftingClientRecipeType.INSTANCE, new ItemStack(EPBlocks.ELITE_AUTO_CRAFTER_ITEM));
+
+            ItemView.addWorkstation(SmeltingClientRecipeType.INSTANCE, new ItemStack(EPBlocks.POWERED_FURNACE_ITEM));
+            ItemView.addWorkstation(SmeltingClientRecipeType.INSTANCE, new ItemStack(EPBlocks.ADVANCED_POWERED_FURNACE_ITEM));
+            ItemView.addWorkstation(SmeltingClientRecipeType.INSTANCE, new ItemStack(EPBlocks.ELITE_POWERED_FURNACE_ITEM));
+
+            ItemView.addWorkstation(SmokingClientRecipeType.INSTANCE, new ItemStack(EPBlocks.POWERED_FURNACE_ITEM));
+            ItemView.addWorkstation(SmokingClientRecipeType.INSTANCE, new ItemStack(EPBlocks.ADVANCED_POWERED_FURNACE_ITEM));
+            ItemView.addWorkstation(SmokingClientRecipeType.INSTANCE, new ItemStack(EPBlocks.ELITE_POWERED_FURNACE_ITEM));
+
+            ItemView.addWorkstation(StonecutterClientRecipeTypeMixin.getInstance(), new ItemStack(EPBlocks.AUTO_STONECUTTER_ITEM));
         });
     }
 }
