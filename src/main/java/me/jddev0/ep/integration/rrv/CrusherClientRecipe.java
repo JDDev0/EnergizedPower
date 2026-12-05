@@ -2,7 +2,7 @@ package me.jddev0.ep.integration.rrv;
 
 import cc.cassian.rrv.api.recipe.ReliableClientRecipe;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import me.jddev0.ep.recipe.CrusherRecipe;
 import net.minecraft.resources.Identifier;
@@ -31,9 +31,9 @@ public class CrusherClientRecipe implements ReliableClientRecipe {
     }
 
     @Override
-    public void bindSlots(RecipeViewMenu.SlotFillContext slotFillContext) {
-        slotFillContext.bindSlot(0, this.input);
-        slotFillContext.bindSlot(1, this.output);
+    public void addSlots(SlotPlacementDefinition slotDefinition) {
+        slotDefinition.addItemSlot(4, 8).addContents(this.input);
+        slotDefinition.addItemSlot(80, 8).addContents(this.output);
     }
 
     @Override

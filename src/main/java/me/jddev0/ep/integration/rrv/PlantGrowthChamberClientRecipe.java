@@ -2,9 +2,9 @@ package me.jddev0.ep.integration.rrv;
 
 import cc.cassian.rrv.api.client.RecipeScreenContext;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.client.recipe.ClientRecipeManager;
 import cc.cassian.rrv.common.extra.FluidStack;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import me.jddev0.ep.block.entity.PlantGrowthChamberBlockEntity;
 import me.jddev0.ep.recipe.OutputItemStackTemplateWithPercentages;
@@ -97,10 +97,10 @@ public class PlantGrowthChamberClientRecipe implements EPExtendedReliableClientR
     }
 
     @Override
-    public void bindSlots(RecipeViewMenu.SlotFillContext slotFillContext) {
-        slotFillContext.bindSlot(0, this.input);
-        slotFillContext.bindSlot(1, this.soilType);
-        slotFillContext.bindSlot(2, this.fluid);
+    public void addSlots(SlotPlacementDefinition slotDefinition) {
+        slotDefinition.addItemSlot(22, 4).addContents(this.input);
+        slotDefinition.addItemSlot(22, 22).addContents(this.soilType);
+        slotDefinition.addItemSlot(4, 13).addContents(this.fluid);
 
         List<List<ItemStack>> combinedOutputs = new ArrayList<>();
         for(int i = 0;i < 4;i++)
@@ -112,21 +112,20 @@ public class PlantGrowthChamberClientRecipe implements EPExtendedReliableClientR
         }
 
         for(int i = 0;i < 4;i++) {
-            slotFillContext.bindSlot(3 + i, SlotContent.of(combinedOutputs.get(i)));
+            slotDefinition.addItemSlot(i % 2 == 0?76:94, i / 2 == 0?4:22).addContents(SlotContent.of(combinedOutputs.get(i))).
+                    addAdditionalStackModifier((stack, tooltip) -> {
+                        tooltip.add(Component.translatable("recipes.energizedpower.transfer.output_percentages"));
 
-            slotFillContext.addAdditionalStackModifier(3 + i, ((stack, tooltip) -> {
-                tooltip.add(Component.translatable("recipes.energizedpower.transfer.output_percentages"));
+                        for(int j = 0;j < outputsWithPercentages.length;j++) {
+                            if(ItemStack.isSameItemSameComponents(stack, ItemStackUtils.fromNullableItemStackTemplate(outputsWithPercentages[j].output()))) {
+                                double[] percentages = outputsWithPercentages[j].percentages();
+                                for(int k = 0;k < percentages.length;k++)
+                                    tooltip.add(Component.literal(String.format(Locale.ENGLISH, "%2d • %.2f %%", k + 1, 100 * percentages[k])));
 
-                for(int j = 0;j < outputsWithPercentages.length;j++) {
-                    if(ItemStack.isSameItemSameComponents(stack, ItemStackUtils.fromNullableItemStackTemplate(outputsWithPercentages[j].output()))) {
-                        double[] percentages = outputsWithPercentages[j].percentages();
-                        for(int k = 0;k < percentages.length;k++)
-                            tooltip.add(Component.literal(String.format(Locale.ENGLISH, "%2d • %.2f %%", k + 1, 100 * percentages[k])));
-
-                        return;
-                    }
-                }
-            }));
+                                return;
+                            }
+                        }
+                    });
         }
     }
 
