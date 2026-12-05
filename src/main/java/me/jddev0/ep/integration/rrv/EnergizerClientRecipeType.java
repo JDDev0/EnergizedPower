@@ -1,7 +1,6 @@
 package me.jddev0.ep.integration.rrv;
 
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
 import me.jddev0.ep.api.EPAPI;
 import me.jddev0.ep.block.EPBlocks;
 import net.minecraft.network.chat.Component;
@@ -32,12 +31,6 @@ public class EnergizerClientRecipeType implements ReliableClientRecipeType {
     @Override
     public @Nullable Identifier getGuiTexture() {
         return EPAPI.id("textures/gui/recipe/rrv/energizer.png");
-    }
-
-    @Override
-    public void placeSlots(RecipeViewMenu.SlotDefinition slotDefinition) {
-        slotDefinition.addItemSlot(0, 20, 20);
-        slotDefinition.addItemSlot(1, 96, 20);
     }
 
     @Override
