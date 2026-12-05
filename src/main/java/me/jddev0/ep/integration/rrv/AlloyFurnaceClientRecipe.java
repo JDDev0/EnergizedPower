@@ -2,8 +2,8 @@ package me.jddev0.ep.integration.rrv;
 
 import cc.cassian.rrv.api.client.RecipeScreenContext;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.client.recipe.ClientRecipeManager;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import me.jddev0.ep.block.entity.AlloyFurnaceBlockEntity;
 import me.jddev0.ep.recipe.AlloyFurnaceRecipe;
@@ -65,21 +65,19 @@ public class AlloyFurnaceClientRecipe implements EPExtendedReliableClientRecipe 
     }
 
     @Override
-    public void bindSlots(RecipeViewMenu.SlotFillContext slotFillContext) {
+    public void addSlots(SlotPlacementDefinition slotDefinition) {
         for(int i = 0;i < this.inputs.size();i++)
-            slotFillContext.bindSlot(i, this.inputs.get(i));
+            slotDefinition.addItemSlot(4 + 18 * i, 8).addContents(this.inputs.get(i));
 
-        slotFillContext.bindSlot(3, this.output);
-        slotFillContext.bindSlot(4, this.secondaryOutput);
-        {
-            double[] percentages = secondaryOutputWithPercentages.percentages();
-            slotFillContext.addAdditionalStackModifier(4, ((stack, tooltip) -> {
-                tooltip.add(Component.translatable("recipes.energizedpower.transfer.output_percentages"));
+        slotDefinition.addItemSlot(103, 8).addContents(this.output);
+        slotDefinition.addItemSlot(129, 8).addContents(this.secondaryOutput).
+                addAdditionalStackModifier((stack, tooltip) -> {
+                    tooltip.add(Component.translatable("recipes.energizedpower.transfer.output_percentages"));
 
-                for(int i = 0;i < percentages.length;i++)
-                    tooltip.add(Component.literal(String.format(Locale.ENGLISH, "%2d • %.2f %%", i + 1, 100 * percentages[i])));
-            }));
-        }
+                    double[] percentages = secondaryOutputWithPercentages.percentages();
+                    for(int i = 0;i < percentages.length;i++)
+                        tooltip.add(Component.literal(String.format(Locale.ENGLISH, "%2d • %.2f %%", i + 1, 100 * percentages[i])));
+                });
     }
 
     @Override

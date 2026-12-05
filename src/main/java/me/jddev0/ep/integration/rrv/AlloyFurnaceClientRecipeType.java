@@ -1,7 +1,6 @@
 package me.jddev0.ep.integration.rrv;
 
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
 import me.jddev0.ep.api.EPAPI;
 import me.jddev0.ep.block.EPBlocks;
 import net.minecraft.network.chat.Component;
@@ -32,15 +31,6 @@ public class AlloyFurnaceClientRecipeType implements ReliableClientRecipeType {
     @Override
     public @Nullable Identifier getGuiTexture() {
         return EPAPI.id("textures/gui/recipe/rrv/alloy_furnace.png");
-    }
-
-    @Override
-    public void placeSlots(RecipeViewMenu.SlotDefinition slotDefinition) {
-        for(int i = 0;i < 3;i++)
-            slotDefinition.addItemSlot(i, 4 + 18 * i, 8);
-
-        slotDefinition.addItemSlot(3, 103, 8);
-        slotDefinition.addItemSlot(4, 129, 8);
     }
 
     @Override
