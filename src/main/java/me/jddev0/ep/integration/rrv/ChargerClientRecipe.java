@@ -3,7 +3,7 @@ package me.jddev0.ep.integration.rrv;
 import cc.cassian.rrv.api.client.RecipeScreenContext;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipe;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import me.jddev0.ep.block.entity.ChargerBlockEntity;
 import me.jddev0.ep.recipe.ChargerRecipe;
@@ -39,9 +39,9 @@ public class ChargerClientRecipe implements ReliableClientRecipe {
     }
 
     @Override
-    public void bindSlots(RecipeViewMenu.SlotFillContext slotFillContext) {
-        slotFillContext.bindSlot(0, this.input);
-        slotFillContext.bindSlot(1, this.output);
+    public void addSlots(SlotPlacementDefinition slotDefinition) {
+        slotDefinition.addItemSlot(18, 18).addContents(this.input);
+        slotDefinition.addItemSlot(95, 18).addContents(this.output);
     }
 
     @Override

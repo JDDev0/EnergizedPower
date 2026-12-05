@@ -1,7 +1,6 @@
 package me.jddev0.ep.integration.rrv;
 
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
 import me.jddev0.ep.api.EPAPI;
 import me.jddev0.ep.block.EPBlocks;
 import net.minecraft.network.chat.Component;
@@ -32,18 +31,6 @@ public class PlantGrowthChamberClientRecipeType implements ReliableClientRecipeT
     @Override
     public @Nullable Identifier getGuiTexture() {
         return EPAPI.id("textures/gui/recipe/rrv/plant_growth_chamber.png");
-    }
-
-    @Override
-    public void placeSlots(RecipeViewMenu.SlotDefinition slotDefinition) {
-        slotDefinition.addItemSlot(0, 22, 4);
-        slotDefinition.addItemSlot(1, 22, 22);
-        slotDefinition.addItemSlot(2, 4, 13);
-
-        slotDefinition.addItemSlot(3, 76, 4);
-        slotDefinition.addItemSlot(4, 94, 4);
-        slotDefinition.addItemSlot(5, 76, 22);
-        slotDefinition.addItemSlot(6, 94, 22);
     }
 
     @Override

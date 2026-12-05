@@ -3,9 +3,9 @@ package me.jddev0.ep.integration.rrv;
 import cc.cassian.rrv.api.client.RecipeScreenContext;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipe;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.client.recipe.ClientRecipeManager;
 import cc.cassian.rrv.common.extra.FluidStack;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import me.jddev0.ep.api.EPAPI;
 import me.jddev0.ep.block.entity.FluidTransposerBlockEntity;
@@ -66,20 +66,14 @@ public class FluidTransposerClientRecipe implements ReliableClientRecipe {
     }
 
     @Override
-    public void bindSlots(RecipeViewMenu.SlotFillContext slotFillContext) {
-        slotFillContext.bindSlot(0, this.input);
+    public void addSlots(SlotPlacementDefinition slotDefinition) {
+        slotDefinition.addItemSlot(4, 8).addContents(this.input);
         if(this.mode == FluidTransposerBlockEntity.Mode.EMPTYING) {
-            //Disable unused slot
-            slotFillContext.bindOptionalSlot(1, SlotContent.of(), RecipeViewMenu.OptionalSlotRenderer.DEFAULT);
-
-            slotFillContext.bindSlot(2, this.output);
-            slotFillContext.bindSlot(3, this.fluid);
+            slotDefinition.addItemSlot(67, 8).addContents(this.output);
+            slotDefinition.addItemSlot(93, 8).addContents(this.fluid);
         }else {
-            //Disable unused slot
-            slotFillContext.bindOptionalSlot(2, SlotContent.of(), RecipeViewMenu.OptionalSlotRenderer.DEFAULT);
-
-            slotFillContext.bindSlot(1, this.fluid);
-            slotFillContext.bindSlot(3, this.output);
+            slotDefinition.addItemSlot(22, 8).addContents(this.fluid);
+            slotDefinition.addItemSlot(93, 8).addContents(this.output);
         }
     }
 
