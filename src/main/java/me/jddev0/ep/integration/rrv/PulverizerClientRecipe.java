@@ -2,7 +2,7 @@ package me.jddev0.ep.integration.rrv;
 
 import cc.cassian.rrv.api.client.RecipeScreenContext;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import me.jddev0.ep.recipe.PulverizerRecipe;
 import net.minecraft.network.chat.Component;
@@ -52,28 +52,24 @@ public class PulverizerClientRecipe implements EPExtendedReliableClientRecipe {
     }
 
     @Override
-    public void bindSlots(RecipeViewMenu.SlotFillContext slotFillContext) {
-        slotFillContext.bindSlot(0, this.input);
-        slotFillContext.bindSlot(1, this.output);
-        {
-            double[] percentages = outputWithPercentages.percentages();
-            slotFillContext.addAdditionalStackModifier(1, ((stack, tooltip) -> {
-                tooltip.add(Component.translatable("recipes.energizedpower.transfer.output_percentages"));
+    public void addSlots(SlotPlacementDefinition slotDefinition) {
+        slotDefinition.addItemSlot(4, 8).addContents(this.input);
+        slotDefinition.addItemSlot(68, 8).addContents(this.output).
+                addAdditionalStackModifier((stack, tooltip) -> {
+                    tooltip.add(Component.translatable("recipes.energizedpower.transfer.output_percentages"));
 
-                for(int i = 0;i < percentages.length;i++)
-                    tooltip.add(Component.literal(String.format(Locale.ENGLISH, "%2d • %.2f %%", i + 1, 100 * percentages[i])));
-            }));
-        }
-        slotFillContext.bindSlot(2, this.secondaryOutput);
-        {
-            double[] percentages = secondaryOutputWithPercentages.percentages();
-            slotFillContext.addAdditionalStackModifier(2, ((stack, tooltip) -> {
-                tooltip.add(Component.translatable("recipes.energizedpower.transfer.output_percentages"));
+                    double[] percentages = outputWithPercentages.percentages();
+                    for(int i = 0;i < percentages.length;i++)
+                        tooltip.add(Component.literal(String.format(Locale.ENGLISH, "%2d • %.2f %%", i + 1, 100 * percentages[i])));
+                });
+        slotDefinition.addItemSlot(95, 8).addContents(this.secondaryOutput).
+                addAdditionalStackModifier((stack, tooltip) -> {
+                    tooltip.add(Component.translatable("recipes.energizedpower.transfer.output_percentages"));
 
-                for(int i = 0;i < percentages.length;i++)
-                    tooltip.add(Component.literal(String.format(Locale.ENGLISH, "%2d • %.2f %%", i + 1, 100 * percentages[i])));
-            }));
-        }
+                    double[] percentages = secondaryOutputWithPercentages.percentages();
+                    for(int i = 0;i < percentages.length;i++)
+                        tooltip.add(Component.literal(String.format(Locale.ENGLISH, "%2d • %.2f %%", i + 1, 100 * percentages[i])));
+                });
     }
 
     @Override

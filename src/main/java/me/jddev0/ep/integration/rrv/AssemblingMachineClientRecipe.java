@@ -2,11 +2,10 @@ package me.jddev0.ep.integration.rrv;
 
 import cc.cassian.rrv.api.recipe.ReliableClientRecipe;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.client.recipe.ClientRecipeManager;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import me.jddev0.ep.recipe.AssemblingMachineRecipe;
-import me.jddev0.ep.recipe.CompressorRecipe;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -47,10 +46,11 @@ public class AssemblingMachineClientRecipe implements ReliableClientRecipe {
     }
 
     @Override
-    public void bindSlots(RecipeViewMenu.SlotFillContext slotFillContext) {
+    public void addSlots(SlotPlacementDefinition slotDefinition) {
         for(int i = 0;i < this.inputs.size();i++)
-            slotFillContext.bindSlot(i, this.inputs.get(i));
-        slotFillContext.bindSlot(4, this.output);
+            slotDefinition.addItemSlot(i == 1?4:(i == 2?40:22), i == 0?4:(i == 3?40:22)).addContents(this.inputs.get(i));
+
+        slotDefinition.addItemSlot(94, 22).addContents(this.output);
     }
 
     @Override
