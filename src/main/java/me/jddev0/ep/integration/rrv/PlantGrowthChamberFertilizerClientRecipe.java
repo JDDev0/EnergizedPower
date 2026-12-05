@@ -3,7 +3,7 @@ package me.jddev0.ep.integration.rrv;
 import cc.cassian.rrv.api.client.RecipeScreenContext;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipe;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import me.jddev0.ep.recipe.PlantGrowthChamberFertilizerRecipe;
 import net.minecraft.client.gui.Font;
@@ -37,8 +37,8 @@ public class PlantGrowthChamberFertilizerClientRecipe implements ReliableClientR
     }
 
     @Override
-    public void bindSlots(RecipeViewMenu.SlotFillContext slotFillContext) {
-        slotFillContext.bindSlot(0, this.input);
+    public void addSlots(SlotPlacementDefinition slotDefinition) {
+        slotDefinition.addItemSlot(4, 4).addContents(this.input);
     }
 
     @Override
