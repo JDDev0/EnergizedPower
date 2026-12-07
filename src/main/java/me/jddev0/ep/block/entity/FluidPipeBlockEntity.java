@@ -260,6 +260,8 @@ public class FluidPipeBlockEntity extends BlockEntity {
                     try(Transaction transaction = Transaction.open(null)) {
                         received = fluidStorage.insert(extractedFluidType, Math.min(blockEntity.maxTransfer, productionSum), transaction);
                     }
+                    if(received <= 0)
+                        continue;
 
                     receivedAnything = true;
 
