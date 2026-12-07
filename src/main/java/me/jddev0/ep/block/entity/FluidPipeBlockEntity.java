@@ -253,34 +253,18 @@ public class FluidPipeBlockEntity extends BlockEntity {
             extractedFluidType.setAmount(Math.min(blockEntity.maxTransfer, productionSum));
 
             for(IFluidHandler fluidStorage:consumers) {
-                boolean receivedAnything = false;
+                FluidStack extractedFluidTypeTmp = extractedFluidType.copy();
+                int received = fluidStorage.fill(extractedFluidTypeTmp, IFluidHandler.FluidAction.SIMULATE);
+                if(received <= 0)
+                    continue;
 
-                int fluidConsumptionValuesIndex = -1;
+                fluidConsumptionValues.add(received);
+                fluidConsumption.add(fluidStorage);
 
-                for(int i = 0;i < fluidStorage.getTanks();i++) {
-                    FluidStack extractedFluidTypeTmp = extractedFluidType.copy();
-                    int received = fluidStorage.fill(extractedFluidTypeTmp, IFluidHandler.FluidAction.SIMULATE);
-                    if(received <= 0)
-                        continue;
-
-                    receivedAnything = true;
-
-                    if(fluidConsumptionValuesIndex == -1) {
-                        fluidConsumptionValuesIndex = fluidConsumptionValues.size();
-                        fluidConsumptionValues.add(received);
-                    }else {
-                        fluidConsumptionValues.set(fluidConsumptionValuesIndex,
-                                fluidConsumptionValues.get(fluidConsumptionValuesIndex) + received);
-                    }
-
-                    consumptionSum += received;
-                }
-
-                if(receivedAnything)
-                    fluidConsumption.add(fluidStorage);
+                consumptionSum += received;
             }
 
-            //If everything was consumed -> continue after while(true)
+            //If something was consumed -> continue after while(true)
             if(consumptionSum > 0)
                 break;
 
