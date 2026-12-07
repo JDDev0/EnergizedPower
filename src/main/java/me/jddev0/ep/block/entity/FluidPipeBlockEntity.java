@@ -221,36 +221,20 @@ public class FluidPipeBlockEntity extends BlockEntity {
                 consumers = getConnectedConsumers(level, blockPos, new HashSet<>());
 
             for(Storage<FluidVariant> fluidStorage:consumers) {
-                boolean receivedAnything = false;
-
-                int fluidConsumptionValuesIndex = -1;
-
-                for(StorageView<FluidVariant> fluidView:fluidStorage) {
-                    long received;
-                    try(Transaction transaction = Transaction.openOuter()) {
-                        received = fluidStorage.insert(extractedFluidType, Math.min(blockEntity.maxTransfer, productionSum), transaction);
-                    }
-                    if(received <= 0)
-                        continue;
-
-                    receivedAnything = true;
-
-                    if(fluidConsumptionValuesIndex == -1) {
-                        fluidConsumptionValuesIndex = fluidConsumptionValues.size();
-                        fluidConsumptionValues.add(received);
-                    }else {
-                        fluidConsumptionValues.set(fluidConsumptionValuesIndex,
-                                fluidConsumptionValues.get(fluidConsumptionValuesIndex) + received);
-                    }
-
-                    consumptionSum += received;
+                long received;
+                try(Transaction transaction = Transaction.openOuter()) {
+                    received = fluidStorage.insert(extractedFluidType, Math.min(blockEntity.maxTransfer, productionSum), transaction);
                 }
+                if(received <= 0)
+                    continue;
 
-                if(receivedAnything)
-                    fluidConsumption.add(fluidStorage);
+                fluidConsumptionValues.add(received);
+                fluidConsumption.add(fluidStorage);
+
+                consumptionSum += received;
             }
 
-            //If everything was consumed -> continue after while(true)
+            //If something was consumed -> continue after while(true)
             if(consumptionSum > 0)
                 break;
 
