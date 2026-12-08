@@ -46,6 +46,7 @@ public abstract class EnergizedPowerBaseContainerScreen<T extends AbstractContai
                                              int imageWidth, int imageHeight) {
         super(menu, inventory, titleComponent, imageWidth, imageHeight);
     }
+
     @Override
     public final void extractRenderState(GuiGraphicsExtractor graphics) {
         super.extractRenderState(graphics);
