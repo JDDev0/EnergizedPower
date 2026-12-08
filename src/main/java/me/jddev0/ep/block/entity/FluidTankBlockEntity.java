@@ -56,7 +56,7 @@ public class FluidTankBlockEntity
                 if(!super.isValid(tank, resource))
                     return false;
 
-                return fluidFilter.isEmpty() || (ignoreNBT?fluidFilter.getFluid().isSame(resource.getFluid()):
+                return fluidFilter.isEmpty() || (ignoreNBT?fluidFilter.getFluid() == resource.getFluid():
                         resource.matches(fluidFilter));
             }
         };

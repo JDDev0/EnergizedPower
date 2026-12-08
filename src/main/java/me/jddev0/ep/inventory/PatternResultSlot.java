@@ -8,8 +8,8 @@ import java.util.Optional;
 import java.util.function.BooleanSupplier;
 
 public class PatternResultSlot extends PatternSlot {
-    public PatternResultSlot(Container container, int slot, int x, int y, BooleanSupplier isEnabled) {
-        super(container, slot, x, y, isEnabled);
+    public PatternResultSlot(Container container, int slot, int x, int y, Section section, BooleanSupplier isEnabled) {
+        super(container, slot, x, y, section, isEnabled);
     }
 
     @Override

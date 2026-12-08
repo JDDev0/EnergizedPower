@@ -8,8 +8,8 @@ import me.jddev0.ep.screen.EPMenuTypes;
 import me.jddev0.ep.screen.SolarPanelMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 public enum SolarPanelTier {
@@ -17,37 +17,37 @@ public enum SolarPanelTier {
             ModConfigs.COMMON_SOLAR_PANEL_1_TRANSFER_RATE.getValue(),
             ModConfigs.COMMON_SOLAR_PANEL_1_CAPACITY.getValue(),
             BlockBehaviour.Properties.of().
-                    requiresCorrectToolForDrops().strength(4.0f, 5.0f).sound(SoundType.METAL)),
+                    requiresCorrectToolForDrops().strength(4.0f, 5.0f).sound(BlockSoundSets.METAL)),
     TIER_2("solar_panel_2", ModConfigs.COMMON_SOLAR_PANEL_2_ENERGY_PEAK_PRODUCTION.getValue(),
             ModConfigs.COMMON_SOLAR_PANEL_2_TRANSFER_RATE.getValue(),
             ModConfigs.COMMON_SOLAR_PANEL_2_CAPACITY.getValue(),
             BlockBehaviour.Properties.of().
-                    requiresCorrectToolForDrops().strength(4.0f, 5.0f).sound(SoundType.METAL)),
+                    requiresCorrectToolForDrops().strength(4.0f, 5.0f).sound(BlockSoundSets.METAL)),
     TIER_3("solar_panel_3", ModConfigs.COMMON_SOLAR_PANEL_3_ENERGY_PEAK_PRODUCTION.getValue(),
             ModConfigs.COMMON_SOLAR_PANEL_3_TRANSFER_RATE.getValue(),
             ModConfigs.COMMON_SOLAR_PANEL_3_CAPACITY.getValue(),
             BlockBehaviour.Properties.of().
-                    requiresCorrectToolForDrops().strength(4.0f, 5.0f).sound(SoundType.METAL)),
+                    requiresCorrectToolForDrops().strength(4.0f, 5.0f).sound(BlockSoundSets.METAL)),
     TIER_4("solar_panel_4", ModConfigs.COMMON_SOLAR_PANEL_4_ENERGY_PEAK_PRODUCTION.getValue(),
             ModConfigs.COMMON_SOLAR_PANEL_4_TRANSFER_RATE.getValue(),
             ModConfigs.COMMON_SOLAR_PANEL_4_CAPACITY.getValue(),
             BlockBehaviour.Properties.of().
-                    requiresCorrectToolForDrops().strength(4.0f, 5.0f).sound(SoundType.METAL)),
+                    requiresCorrectToolForDrops().strength(4.0f, 5.0f).sound(BlockSoundSets.METAL)),
     TIER_5("solar_panel_5", ModConfigs.COMMON_SOLAR_PANEL_5_ENERGY_PEAK_PRODUCTION.getValue(),
             ModConfigs.COMMON_SOLAR_PANEL_5_TRANSFER_RATE.getValue(),
             ModConfigs.COMMON_SOLAR_PANEL_5_CAPACITY.getValue(),
             BlockBehaviour.Properties.of().
-                    requiresCorrectToolForDrops().strength(4.0f, 5.0f).sound(SoundType.METAL)),
+                    requiresCorrectToolForDrops().strength(4.0f, 5.0f).sound(BlockSoundSets.METAL)),
     TIER_6("solar_panel_6", ModConfigs.COMMON_SOLAR_PANEL_6_ENERGY_PEAK_PRODUCTION.getValue(),
             ModConfigs.COMMON_SOLAR_PANEL_6_TRANSFER_RATE.getValue(),
             ModConfigs.COMMON_SOLAR_PANEL_6_CAPACITY.getValue(),
             BlockBehaviour.Properties.of().
-                    requiresCorrectToolForDrops().strength(4.0f, 5.0f).sound(SoundType.METAL)),
+                    requiresCorrectToolForDrops().strength(4.0f, 5.0f).sound(BlockSoundSets.METAL)),
     TIER_7("solar_panel_7", ModConfigs.COMMON_SOLAR_PANEL_7_ENERGY_PEAK_PRODUCTION.getValue(),
             ModConfigs.COMMON_SOLAR_PANEL_7_TRANSFER_RATE.getValue(),
             ModConfigs.COMMON_SOLAR_PANEL_7_CAPACITY.getValue(),
             BlockBehaviour.Properties.of().
-                    requiresCorrectToolForDrops().strength(4.0f, 5.0f).sound(SoundType.METAL));
+                    requiresCorrectToolForDrops().strength(4.0f, 5.0f).sound(BlockSoundSets.METAL));
 
     private final String resourceId;
     private final int peakFePerTick;

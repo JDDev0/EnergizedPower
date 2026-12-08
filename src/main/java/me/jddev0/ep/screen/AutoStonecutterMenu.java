@@ -56,19 +56,19 @@ public class AutoStonecutterMenu extends ConfigurableIOUpgradableEnergyStorageMe
         );
 
         ItemCapabilityMenuHelper.getEnergizedPowerItemStackHandlerCapability(this.level, this.blockEntity).ifPresent(itemHandler -> {
-            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 0, 39, 44) {
+            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 0, 39, 44, Slot.Section.INPUT) {
                 @Override
                 public boolean isActive() {
                     return super.isActive() && !isInUpgradeModuleView();
                 }
             });
-            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 1, 57, 44) {
+            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 1, 57, 44, Slot.Section.SECOND_INPUT) {
                 @Override
                 public boolean isActive() {
                     return super.isActive() && !isInUpgradeModuleView();
                 }
             });
-            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 2, 124, 44) {
+            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 2, 124, 44, Slot.Section.RESULT) {
                 @Override
                 public boolean isActive() {
                     return super.isActive() && !isInUpgradeModuleView();

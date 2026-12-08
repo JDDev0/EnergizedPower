@@ -5,7 +5,7 @@ import me.jddev0.ep.config.ModConfigs;
 import me.jddev0.ep.screen.base.ConfigurableIOUpgradableEnergyStorageContainerScreen;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
@@ -43,7 +43,7 @@ public class AdvancedFluidPumpScreen
     }
 
     private void renderFluidMeterOverlay(GuiGraphicsExtractor guiGraphics, int x, int y, int tank) {
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, MACHINE_SPRITES_TEXTURE, x + 206 + (tank%2) * 18, y + 17 + (tank/2) * 54, 16, 0, 16, 52, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, MACHINE_SPRITES_TEXTURE, x + 206 + (tank%2) * 18, y + 17 + (tank/2) * 54, 16, 0, 16, 52, 256, 256);
     }
 
     private void renderInfoText(GuiGraphicsExtractor guiGraphics, int x, int y) {

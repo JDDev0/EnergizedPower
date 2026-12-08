@@ -150,28 +150,28 @@ dependencies {
     // For all intends and purposes: You can treat this dependency as if it is a normal library you would use.
     implementation "net.neoforged:neoforge:${neo_version}"
 
-    // REI integration
+    // REI integration (TODO UPDATE TO 26.4.x)
     compileOnlyApi "me.shedaniel.cloth:basic-math:0.6.1"
     compileOnlyApi "dev.architectury:architectury-neoforge:22.0.5"
     compileOnlyApi "me.shedaniel:RoughlyEnoughItems-api-neoforge:26.3.824"
     compileOnlyApi "me.shedaniel:RoughlyEnoughItems-default-plugin-neoforge:26.3.824"
     compileOnly "me.shedaniel:REIPluginCompatibilities-forge-annotations:12.+"
 
-    // JEI integration
+    // JEI integration (TODO UPDATE TO 26.4.x)
     compileOnly "mezz.jei:jei-26.3-common-api:31.17.0.109"
     compileOnly "mezz.jei:jei-26.3-neoforge-api:31.17.0.109"
 
     // RRV integration
-    compileOnly "cc.cassian.rrv:reliable-recipe-viewer-neoforge:9.0.0+26.3"
+    compileOnly "cc.cassian.rrv:reliable-recipe-viewer-neoforge:9.0.2+26.4-rc-2"
 
     // EMI integration
     //TODO re-enable
     //compileOnly "dev.emi:emi-neoforge:1.1.15+1.21.1:api"
 
-    // Curios Continuation integration
+    // Curios Continuation integration (TODO UPDATE TO 26.4.x)
     compileOnly "top.theillusivec4.curios:curios-neoforge:17.0.0-beta+26.3"
 
-    // CCTweaked integration
+    // CCTweaked integration (TODO UPDATE TO 26.4.x)
     compileOnly "cc.tweaked:cc-tweaked-26.3-core-api:1.120.2"
     compileOnly "cc.tweaked:cc-tweaked-26.3-forge-api:1.120.2"
 
@@ -239,9 +239,9 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 publishMods {
-    displayName = "Energized Power - " + "26.3.x" + " - v" + project.mod_version.split("\\+")[0] + " [NeoForge]"
+    displayName = "Energized Power - " + "26.4.x" + " - v" + project.mod_version.split("\\+")[0] + " [NeoForge]"
     changelog = new File("CHANGELOG.md").exists()?new File("CHANGELOG.md").getText("UTF-8"):""
-    type = STABLE
+    type = BETA //TODO change to "stable" if NeoForge is no longer in beta
     file = jar.archiveFile
     modLoaders.add("neoforge")
 
@@ -251,7 +251,7 @@ publishMods {
         modrinth {
             accessToken = getProperty('MODRINTH_TOKEN') as String
             projectId = "6pku8gW1"
-            minecraftVersionList("26.3")
+            minecraftVersionList("26.4")
         }
     }
 
@@ -259,7 +259,7 @@ publishMods {
         curseforge {
             accessToken = getProperty('CURSEFORGE_TOKEN') as String
             projectId = "782147"
-            minecraftVersionList("26.3")
+            minecraftVersionList("26.4")
             client = true
             server = true
             javaVersions.add(JavaVersion.VERSION_25)

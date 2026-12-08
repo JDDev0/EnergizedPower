@@ -53,19 +53,19 @@ public class AdvancedChargerMenu extends ConfigurableIOUpgradableEnergyStorageMe
         );
 
         ItemCapabilityMenuHelper.getEnergizedPowerItemStackHandlerCapability(this.level, this.blockEntity).ifPresent(itemHandler -> {            
-            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 0, 41, 35) {
+            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 0, 41, 35, Slot.Section.CONTAINER) {
                 @Override
                 public boolean isActive() {
                     return super.isActive() && !isInUpgradeModuleView();
                 }
             });
-            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 1, 89, 35) {
+            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 1, 89, 35, Slot.Section.CONTAINER) {
                 @Override
                 public boolean isActive() {
                     return super.isActive() && !isInUpgradeModuleView();
                 }
             });
-            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 2, 137, 35) {
+            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 2, 137, 35, Slot.Section.CONTAINER) {
                 @Override
                 public boolean isActive() {
                     return super.isActive() && !isInUpgradeModuleView();

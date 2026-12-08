@@ -94,7 +94,7 @@ public class HeatGeneratorBlockEntity extends UpgradableEnergyStorageBlockEntity
 
                         outer:
                         for(RecipeHolder<HeatGeneratorRecipe> recipe:recipes) {
-                            if(recipe.value().getInput().test(fluidState)) {
+                            if(recipe.value().getInput().test(fluidState) && recipe.value().isSourceFluid() == fluidState.isSource()) {
                                 productionSum += recipe.value().getEnergyProduction();
 
                                 break outer;
@@ -148,7 +148,7 @@ public class HeatGeneratorBlockEntity extends UpgradableEnergyStorageBlockEntity
 
             outer:
             for(RecipeHolder<HeatGeneratorRecipe> recipe:recipes) {
-                if(recipe.value().getInput().test(fluidState)) {
+                if(recipe.value().getInput().test(fluidState) && recipe.value().isSourceFluid() == fluidState.isSource()) {
                     productionSum += recipe.value().getEnergyProduction();
 
                     break outer;

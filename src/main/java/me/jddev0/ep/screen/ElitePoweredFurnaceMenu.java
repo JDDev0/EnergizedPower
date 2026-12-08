@@ -60,7 +60,7 @@ public class ElitePoweredFurnaceMenu extends ConfigurableIOUpgradableEnergyStora
 
         ItemCapabilityMenuHelper.getEnergizedPowerItemStackHandlerCapability(this.level, this.blockEntity).ifPresent(itemHandler -> {
             for(int i = 0;i < 7;i++) {
-                addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, i, 35 + i * 24, 17) {
+                addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, i, 35 + i * 24, 17, Slot.Section.INPUT) {
                     @Override
                     public boolean isActive() {
                         return super.isActive() && !isInUpgradeModuleView();
@@ -69,7 +69,7 @@ public class ElitePoweredFurnaceMenu extends ConfigurableIOUpgradableEnergyStora
             }
 
             for(int i = 0;i < 7;i++) {
-                addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 7 + i, 35 + i * 24, 53) {
+                addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 7 + i, 35 + i * 24, 53, Slot.Section.RESULT) {
                     @Override
                     public boolean isActive() {
                         return super.isActive() && !isInUpgradeModuleView();

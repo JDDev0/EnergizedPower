@@ -5,26 +5,26 @@ import me.jddev0.ep.block.entity.EPBlockEntities;
 import me.jddev0.ep.block.entity.FluidPipeBlockEntity;
 import me.jddev0.ep.config.ModConfigs;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 public enum FluidPipeTier {
     COPPER("copper_fluid_pipe", ModConfigs.COMMON_COPPER_FLUID_PIPE_FLUID_TRANSFER_RATE.getValue(),
             BlockBehaviour.Properties.of().
-                    requiresCorrectToolForDrops().strength(5.0f, 6.0f).sound(SoundType.METAL)),
+                    requiresCorrectToolForDrops().strength(5.0f, 6.0f).sound(BlockSoundSets.METAL)),
     IRON("fluid_pipe", ModConfigs.COMMON_IRON_FLUID_PIPE_FLUID_TRANSFER_RATE.getValue(),
             BlockBehaviour.Properties.of().
-                    requiresCorrectToolForDrops().strength(5.0f, 6.0f).sound(SoundType.METAL)),
+                    requiresCorrectToolForDrops().strength(5.0f, 6.0f).sound(BlockSoundSets.METAL)),
     GOLDEN("golden_fluid_pipe", ModConfigs.COMMON_GOLDEN_FLUID_PIPE_FLUID_TRANSFER_RATE.getValue(),
             BlockBehaviour.Properties.of().
-                    requiresCorrectToolForDrops().strength(5.0f, 6.0f).sound(SoundType.METAL)),
+                    requiresCorrectToolForDrops().strength(5.0f, 6.0f).sound(BlockSoundSets.METAL)),
     STEEL("steel_fluid_pipe", ModConfigs.COMMON_STEEL_FLUID_PIPE_FLUID_TRANSFER_RATE.getValue(),
             BlockBehaviour.Properties.of().
-                    requiresCorrectToolForDrops().strength(5.0f, 6.0f).sound(SoundType.METAL)),
+                    requiresCorrectToolForDrops().strength(5.0f, 6.0f).sound(BlockSoundSets.METAL)),
     PRESSURIZED("pressurized_fluid_pipe", ModConfigs.COMMON_PRESSURIZED_FLUID_PIPE_FLUID_TRANSFER_RATE.getValue(),
             BlockBehaviour.Properties.of().
-                    requiresCorrectToolForDrops().strength(5.0f, 6.0f).sound(SoundType.METAL));
+                    requiresCorrectToolForDrops().strength(5.0f, 6.0f).sound(BlockSoundSets.METAL));
 
     private final String resourceId;
     private final int transferRate;

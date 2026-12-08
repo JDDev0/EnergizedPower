@@ -8,6 +8,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.FluidTagsProvider;
 import net.minecraft.data.tags.TagAppender;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.common.Tags;
@@ -24,12 +25,13 @@ public class ModFluidTagProvider extends FluidTagsProvider {
     @Override
     protected void addTags(HolderLookup.Provider lookupProvider) {
         buildTag(CommonFluidTags.DIRTY_WATER).
-                add(EPFluids.DIRTY_WATER,
-                        EPFluids.FLOWING_DIRTY_WATER);
+                add(EPFluids.DIRTY_WATER);
 
         buildTag(Tags.Fluids.EXPERIENCE).
-                add(EPFluids.LIQUID_XP,
-                        EPFluids.FLOWING_LIQUID_XP);
+                add(EPFluids.LIQUID_XP);
+
+        buildTag(FluidTags.SWIMMABLE).
+                add(EPFluids.DIRTY_WATER);
     }
 
     private TagBuilderFix buildTag(final TagKey<Fluid> tagKey) {

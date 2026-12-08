@@ -60,7 +60,7 @@ public class AdvancedFluidPumpMenu extends ConfigurableIOUpgradableEnergyStorage
         );
 
         ItemCapabilityMenuHelper.getEnergizedPowerItemStackHandlerCapability(this.level, this.blockEntity).ifPresent(itemHandler -> {
-            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 0, 107, 35) {
+            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 0, 107, 35, Slot.Section.INPUT) {
                 @Override
                 public boolean isActive() {
                     return super.isActive() && !isInUpgradeModuleView();

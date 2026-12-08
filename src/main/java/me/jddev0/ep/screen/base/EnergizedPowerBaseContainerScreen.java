@@ -10,11 +10,11 @@ import me.jddev0.ep.util.FluidRenderUtils;
 import me.jddev0.ep.util.FluidUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.renderer.texture.TextureHandle;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -43,6 +43,30 @@ public abstract class EnergizedPowerBaseContainerScreen<T extends AbstractContai
                                              int imageWidth, int imageHeight) {
         super(menu, inventory, titleComponent, imageWidth, imageHeight);
     }
+
+    @Override
+    public final void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
+
+        extractTooltip(graphics, graphics.mouseX(), graphics.mouseY());
+    }
+
+    /**
+     * Compatibility method to match 26.3.x and lower
+     */
+    protected void extractTooltip(GuiGraphicsExtractor drawContext, int mouseX, int mouseY) {}
+
+    @Override
+    public final void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
+
+        extractBackground(graphics, graphics.mouseX(), graphics.mouseY(), graphics.partialTicks());
+    }
+
+    /**
+     * Compatibility method to match 26.3.x and lower
+     */
+    protected void extractBackground(GuiGraphicsExtractor drawContext, int mouseX, int mouseY, float partialTicks) {}
 
     protected void renderFluidMeterContent(GuiGraphicsExtractor guiGraphics, FluidStack fluidStack, int tankCapacity, int x, int y,
                                          int w, int h) {
@@ -80,9 +104,9 @@ public abstract class EnergizedPowerBaseContainerScreen<T extends AbstractContai
                 u1 = u1 - ((16 - width) / 16.f * (u1 - u0));
                 v0 = v0 - ((16 - height) / 16.f * (v0 - v1));
 
-                AbstractTexture abstractTexture = this.minecraft.getTextureManager().getTexture(stillFluidSprite.atlasLocation());
+                TextureHandle abstractTexture = this.minecraft.getTextureManager().getTexture(stillFluidSprite.atlasLocation());
                 guiGraphics.guiRenderState.addGuiElement(new FluidTankRenderState(
-                        RenderPipelines.GUI_TEXTURED, TextureSetup.singleTexture(abstractTexture.getTextureView(), abstractTexture.getSampler()),
+                        GuiPipeline.TEXTURED, TextureSetup.singleTexture(abstractTexture.textureView(), abstractTexture.sampler()),
                         new Matrix3x2f(guiGraphics.pose()),
                         xOffset, yOffset, width, height,
                         u0, u1, v0, v1, fluidColorTint,

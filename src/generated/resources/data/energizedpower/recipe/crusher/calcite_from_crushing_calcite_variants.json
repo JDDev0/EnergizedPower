@@ -1,0 +1,11 @@
+{
+  "type": "energizedpower:crusher",
+  "ingredient": [
+    "minecraft:polished_calcite",
+    "minecraft:polished_calcite_bricks",
+    "minecraft:calcite_pillar"
+  ],
+  "result": {
+    "id": "minecraft:calcite"
+  }
+}

@@ -11,7 +11,7 @@ import me.jddev0.ep.api.EPAPI;
 import me.jddev0.ep.block.entity.FluidTransposerBlockEntity;
 import me.jddev0.ep.recipe.FluidTransposerRecipe;
 import me.jddev0.ep.util.FluidStackUtils;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -104,7 +104,7 @@ public class FluidTransposerClientRecipe implements ReliableClientRecipe {
         }else {
             backgroundTexture = EPAPI.id("textures/gui/recipe/rrv/fluid_transposer_emptying.png");
         }
-        context.guiGraphics().blit(RenderPipelines.GUI_TEXTURED, backgroundTexture, 0, 0, 0, 0,
+        context.guiGraphics().blit(GuiPipeline.TEXTURED, backgroundTexture, 0, 0, 0, 0,
                 recipeType.getDisplayWidth(), recipeType.getDisplayHeight(), recipeType.getDisplayWidth(), recipeType.getDisplayHeight());
 
         ItemStack output = new ItemStack(this.mode == FluidTransposerBlockEntity.Mode.EMPTYING?Items.BUCKET:Items.WATER_BUCKET);

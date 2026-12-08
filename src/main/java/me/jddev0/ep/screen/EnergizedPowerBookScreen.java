@@ -9,6 +9,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.GameNarrator;
 import net.minecraft.client.gui.ActiveTextCollector;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.TextAlignment;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
@@ -213,8 +214,8 @@ public class EnergizedPowerBookScreen extends Screen {
     }
 
     private void updateButtonVisibility() {
-        forwardButton.visible = currentPage < getPageCount() - 1;
-        backButton.visible = currentPage > 0;
+        forwardButton.setVisible(currentPage < getPageCount() - 1);
+        backButton.setVisible(currentPage > 0);
     }
 
     @Override
@@ -230,7 +231,7 @@ public class EnergizedPowerBookScreen extends Screen {
                 backButton.onPress(event);
 
                 if(currentPage != oldCurrentPage)
-                    minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1.f));
+                    minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN));
 
                 yield true;
             }
@@ -238,7 +239,7 @@ public class EnergizedPowerBookScreen extends Screen {
                 forwardButton.onPress(event);
 
                 if(currentPage != oldCurrentPage)
-                    minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1.f));
+                    minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN));
 
                 yield true;
             }
@@ -299,7 +300,7 @@ public class EnergizedPowerBookScreen extends Screen {
                 return setPage(i);
             }finally {
                 if(currentPage != oldCurrentPage)
-                    minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1.f));
+                    minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN));
             }
         }
 
@@ -316,8 +317,8 @@ public class EnergizedPowerBookScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float delta) {
-        super.extractBackground(guiGraphics, mouseX, mouseY, delta);
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+        super.extractBackground(guiGraphics);
 
         ActiveTextCollector textDrawer = guiGraphics.textRenderer(GuiGraphicsExtractor.HoveredTextEffects.TOOLTIP_AND_CURSOR);
 
@@ -326,11 +327,11 @@ public class EnergizedPowerBookScreen extends Screen {
 
         int startX = (width - 226) / 2;
         if(currentPage == 0) {
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, FRONT_COVER, startX, 2, 0, 0, 226, 230, 256, 256);
+            guiGraphics.blit(GuiPipeline.TEXTURED, FRONT_COVER, startX, 2, 0, 0, 226, 230, 256, 256);
         }else if(currentPage == getPageCount() - 1) {
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BACK_COVER, startX, 2, 0, 0, 226, 230, 256, 256);
+            guiGraphics.blit(GuiPipeline.TEXTURED, BACK_COVER, startX, 2, 0, 0, 226, 230, 256, 256);
         }else {
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, startX, 2, 0, 0, 226, 230, 256, 256);
+            guiGraphics.blit(GuiPipeline.TEXTURED, TEXTURE, startX, 2, 0, 0, 226, 230, 256, 256);
         }
 
         if(!isCurrentPageCached) {
@@ -477,7 +478,7 @@ public class EnergizedPowerBookScreen extends Screen {
             y = (int)((230 - 256 * scaleFactor) * .5f) + 2;
 
         guiGraphics.pose().scale(scaleFactor, scaleFactor);
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, image, (int)((width / scaleFactor - 256) * .5f), (int)(y / scaleFactor), 0, 0, 256, 256, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, image, (int)((width / scaleFactor - 256) * .5f), (int)(y / scaleFactor), 0, 0, 256, 256, 256, 256);
         guiGraphics.pose().scale(1/scaleFactor, 1/scaleFactor);
     }
 

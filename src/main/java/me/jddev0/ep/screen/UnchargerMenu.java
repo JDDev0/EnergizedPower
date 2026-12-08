@@ -49,7 +49,7 @@ public class UnchargerMenu extends ConfigurableIOUpgradableEnergyStorageMenu<Unc
         );
 
         ItemCapabilityMenuHelper.getEnergizedPowerItemStackHandlerCapability(this.level, this.blockEntity).ifPresent(itemHandler -> {
-            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 0, 80, 35) {
+            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 0, 80, 35, Slot.Section.CONTAINER) {
                 @Override
                 public boolean isActive() {
                     return super.isActive() && !isInUpgradeModuleView();

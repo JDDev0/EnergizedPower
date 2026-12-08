@@ -32,7 +32,7 @@ public class CreativeItemSiloMenu extends AbstractContainerMenu {
 
         ItemCapabilityMenuHelper.getEnergizedPowerItemStackHandlerCapability(this.level, this.blockEntity).ifPresent(itemHandler -> {
             if(itemHandler instanceof InfiniteSingleItemStackHandler singleItemStackHandler) {
-                addSlot(new CreativeItemSiloSlot(singleItemStackHandler, 0, 80, 35));
+                addSlot(new CreativeItemSiloSlot(singleItemStackHandler, 0, 80, 35, Slot.Section.CONTAINER));
             }
         });
     }
@@ -50,14 +50,14 @@ public class CreativeItemSiloMenu extends AbstractContainerMenu {
     private void addPlayerInventory(Inventory playerInventory) {
         for(int i = 0;i < 3;i++) {
             for(int j = 0;j < 9;j++) {
-                addSlot(new Slot(playerInventory, j + i * 9 + 9, 8 + j * 18, 84 + i * 18));
+                addSlot(new Slot(playerInventory, j + i * 9 + 9, 8 + j * 18, 84 + i * 18, Slot.Section.INVENTORY));
             }
         }
     }
 
     private void addPlayerHotbar(Inventory playerInventory) {
         for(int i = 0;i < 9;i++) {
-            addSlot(new Slot(playerInventory, i, 8 + i * 18, 142));
+            addSlot(new Slot(playerInventory, i, 8 + i * 18, 142, Slot.Section.HOTBAR));
         }
     }
 

@@ -2,9 +2,11 @@ package me.jddev0.ep.item;
 
 import me.jddev0.ep.api.EPAPI;
 import me.jddev0.ep.config.ModConfigs;
+import me.jddev0.ep.entity.EPEntityTypes;
 import me.jddev0.ep.item.base.ItemWithShiftTooltip;
 import me.jddev0.ep.machine.tier.BatteryTier;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
@@ -454,11 +456,14 @@ public final class EPItems {
             MachineConfiguratorItem::new, new Item.Properties().stacksTo(1));
 
     public static final DeferredItem<Item> BATTERY_BOX_MINECART = registerItem("battery_box_minecart",
-            BatteryBoxMinecartItem::new, new Item.Properties().stacksTo(1));
+            props -> new BatteryBoxMinecartItem(props.spawns(EPEntityTypes.BATTERY_BOX_MINECART.get())), new Item.Properties().stacksTo(1).
+                    dispensed(DispenseBehaviorIds.MINECART));
     public static final DeferredItem<Item> ADVANCED_BATTERY_BOX_MINECART = registerItem("advanced_battery_box_minecart",
-            AdvancedBatteryBoxMinecartItem::new, new Item.Properties().stacksTo(1));
+            props -> new AdvancedBatteryBoxMinecartItem(props.spawns(EPEntityTypes.ADVANCED_BATTERY_BOX_MINECART.get())), new Item.Properties().stacksTo(1).
+                    dispensed(DispenseBehaviorIds.MINECART));
     public static final DeferredItem<Item> ELITE_BATTERY_BOX_MINECART = registerItem("elite_battery_box_minecart",
-            EliteBatteryBoxMinecartItem::new, new Item.Properties().stacksTo(1));
+            props -> new EliteBatteryBoxMinecartItem(props.spawns(EPEntityTypes.ELITE_BATTERY_BOX_MINECART.get())), new Item.Properties().stacksTo(1).
+                    dispensed(DispenseBehaviorIds.MINECART));
 
     public static void register(IEventBus modEventBus) {
         ITEMS.register(modEventBus);

@@ -13,8 +13,8 @@ public class ViewOnlySlot extends Slot {
     private final SingleItemStackHandler itemHandler;
     protected final int index;
 
-    public ViewOnlySlot(SingleItemStackHandler itemHandler, int index, int x, int y) {
-        super(EMPTY_INVENTORY, index, x, y);
+    public ViewOnlySlot(SingleItemStackHandler itemHandler, int index, int x, int y, Section section) {
+        super(EMPTY_INVENTORY, index, x, y, section);
         this.itemHandler = itemHandler;
         this.index = index;
     }

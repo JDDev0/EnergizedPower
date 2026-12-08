@@ -53,7 +53,7 @@ public class EliteUnchargerMenu extends ConfigurableIOUpgradableEnergyStorageMen
 
         ItemCapabilityMenuHelper.getEnergizedPowerItemStackHandlerCapability(this.level, this.blockEntity).ifPresent(itemHandler -> {
             for(int i = 0;i < 7;i++) {
-                addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, i, 35 + i * 24, 35) {
+                addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, i, 35 + i * 24, 35, Slot.Section.CONTAINER) {
                     @Override
                     public boolean isActive() {
                         return super.isActive() && !isInUpgradeModuleView();

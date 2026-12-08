@@ -2,13 +2,11 @@ package me.jddev0.ep;
 
 import me.jddev0.ep.api.EPAPI;
 import me.jddev0.ep.block.EPBlocks;
-import me.jddev0.ep.block.behavior.ModBlockBehaviors;
 import me.jddev0.ep.block.entity.EPBlockEntities;
 import me.jddev0.ep.component.EPDataComponentTypes;
 import me.jddev0.ep.config.ModConfigs;
 import me.jddev0.ep.energy.InfinityEnergyStorage;
 import me.jddev0.ep.entity.EPEntityTypes;
-import me.jddev0.ep.fluid.EPFluidTypes;
 import me.jddev0.ep.fluid.EPFluids;
 import me.jddev0.ep.integration.cctweaked.EnergizedPowerCCTweakedIntegration;
 import me.jddev0.ep.integration.cctweaked.EnergizedPowerCCTweakedUtils;
@@ -54,9 +52,6 @@ public class EnergizedPowerMod {
         EPEntityTypes.register(modEventBus);
 
         EPFluids.register(modEventBus);
-        EPFluidTypes.register(modEventBus);
-
-        ModBlockBehaviors.register();
 
         EPCreativeModeTab.register(modEventBus);
 

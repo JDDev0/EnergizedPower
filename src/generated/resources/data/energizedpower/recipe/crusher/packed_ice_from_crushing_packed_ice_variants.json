@@ -1,0 +1,10 @@
+{
+  "type": "energizedpower:crusher",
+  "ingredient": [
+    "minecraft:packed_ice_bricks",
+    "minecraft:chiseled_packed_ice"
+  ],
+  "result": {
+    "id": "minecraft:packed_ice"
+  }
+}

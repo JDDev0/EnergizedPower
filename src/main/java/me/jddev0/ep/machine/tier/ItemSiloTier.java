@@ -8,26 +8,26 @@ import me.jddev0.ep.screen.EPMenuTypes;
 import me.jddev0.ep.screen.ItemSiloMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 public enum ItemSiloTier {
     TINY("item_silo_tiny", ModConfigs.COMMON_ITEM_SILO_TINY_CAPACITY.getValue(),
             BlockBehaviour.Properties.of().
-                    requiresCorrectToolForDrops().strength(4.0f, 5.0f).sound(SoundType.METAL)),
+                    requiresCorrectToolForDrops().strength(4.0f, 5.0f).sound(BlockSoundSets.METAL)),
     SMALL("item_silo_small", ModConfigs.COMMON_ITEM_SILO_SMALL_CAPACITY.getValue(),
             BlockBehaviour.Properties.of().
-                    requiresCorrectToolForDrops().strength(4.0f, 5.0f).sound(SoundType.METAL)),
+                    requiresCorrectToolForDrops().strength(4.0f, 5.0f).sound(BlockSoundSets.METAL)),
     MEDIUM("item_silo_medium", ModConfigs.COMMON_ITEM_SILO_MEDIUM_CAPACITY.getValue(),
             BlockBehaviour.Properties.of().
-                    requiresCorrectToolForDrops().strength(4.0f, 5.0f).sound(SoundType.METAL)),
+                    requiresCorrectToolForDrops().strength(4.0f, 5.0f).sound(BlockSoundSets.METAL)),
     LARGE("item_silo_large", ModConfigs.COMMON_ITEM_SILO_LARGE_CAPACITY.getValue(),
             BlockBehaviour.Properties.of().
-                    requiresCorrectToolForDrops().strength(4.0f, 5.0f).sound(SoundType.METAL)),
+                    requiresCorrectToolForDrops().strength(4.0f, 5.0f).sound(BlockSoundSets.METAL)),
     GIANT("item_silo_giant", ModConfigs.COMMON_ITEM_SILO_GIANT_CAPACITY.getValue(),
             BlockBehaviour.Properties.of().
-                    requiresCorrectToolForDrops().strength(4.0f, 5.0f).sound(SoundType.METAL));
+                    requiresCorrectToolForDrops().strength(4.0f, 5.0f).sound(BlockSoundSets.METAL));
 
     private final String resourceId;
     private final int itemSiloCapacity;

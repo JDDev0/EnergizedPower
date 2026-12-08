@@ -3,8 +3,8 @@
   "package": "me.jddev0.ep.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "dispenser.ShearDispenseBehaviorMixin",
     "entity.ExperienceOrbCountGetterSetter",
-    "entity.LivingEntityFluidMovementAccessor",
     "entity.PlayerTeleporterCrashFixMixin",
     "recipe.RepairItemRecipeMixin",
     "integration.rrv.RecipeViewMenuMixin",
