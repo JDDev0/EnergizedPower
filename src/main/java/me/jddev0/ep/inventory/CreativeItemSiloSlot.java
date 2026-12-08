@@ -12,8 +12,8 @@ public class CreativeItemSiloSlot extends Slot {
     private final InfiniteSingleItemStackHandler itemHandler;
     protected final int index;
 
-    public CreativeItemSiloSlot(InfiniteSingleItemStackHandler itemHandler, int index, int x, int y) {
-        super(EMPTY_INVENTORY, index, x, y);
+    public CreativeItemSiloSlot(InfiniteSingleItemStackHandler itemHandler, int index, int x, int y, Section section) {
+        super(EMPTY_INVENTORY, index, x, y, section);
         this.itemHandler = itemHandler;
         this.index = index;
     }

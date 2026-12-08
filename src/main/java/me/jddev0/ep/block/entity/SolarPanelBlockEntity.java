@@ -93,7 +93,7 @@ public class SolarPanelBlockEntity extends UpgradableEnergyStorageBlockEntity<En
                         i = Math.round((float)i * Mth.cos(f));
                     }
 
-                    i = Mth.clamp(i, 0, 60);
+                    i = Math.clamp(i, 0, 60);
 
                     long energyProduction = (long)(i/60.f * getTier().getPeakFePerTick());
 
@@ -102,7 +102,7 @@ public class SolarPanelBlockEntity extends UpgradableEnergyStorageBlockEntity<En
                     if(moonLightUpgradeModuleEffect > 0) {
                         i = 15 - (level.getBrightness(LightLayer.SKY, getBlockPos()) - level.getSkyDarken());
                         if(i < 14) {
-                            i = Mth.clamp(i, 0, 15);
+                            i = Math.clamp(i, 0, 15);
 
                             energyProduction += (long)(i/15. * getTier().getPeakFePerTick() * moonLightUpgradeModuleEffect);
                         }
@@ -147,7 +147,7 @@ public class SolarPanelBlockEntity extends UpgradableEnergyStorageBlockEntity<En
             i = Math.round((float)i * Mth.cos(f));
         }
 
-        i = Mth.clamp(i, 0, 60);
+        i = Math.clamp(i, 0, 60);
 
         long energyProduction = (long)(i/60.f * blockEntity.getTier().getPeakFePerTick());
 
@@ -156,7 +156,7 @@ public class SolarPanelBlockEntity extends UpgradableEnergyStorageBlockEntity<En
         if(moonLightUpgradeModuleEffect > 0) {
             i = 15 - (level.getBrightness(LightLayer.SKY, blockPos) - level.getSkyDarken());
             if(i < 14) {
-                i = Mth.clamp(i, 0, 15);
+                i = Math.clamp(i, 0, 15);
 
                 energyProduction += (long)(i/15. * blockEntity.getTier().getPeakFePerTick() * moonLightUpgradeModuleEffect);
             }

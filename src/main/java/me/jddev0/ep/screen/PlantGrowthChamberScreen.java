@@ -5,7 +5,7 @@ import me.jddev0.ep.screen.base.ConfigurableIOUpgradableEnergyStorageContainerSc
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
@@ -32,12 +32,12 @@ public class PlantGrowthChamberScreen extends ConfigurableIOUpgradableEnergyStor
     }
 
     private void renderFluidMeterOverlay(GuiGraphicsExtractor guiGraphics, int x, int y) {
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, MACHINE_SPRITES_TEXTURE, x + 44, y + 17, 16, 0, 16, 52, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, MACHINE_SPRITES_TEXTURE, x + 44, y + 17, 16, 0, 16, 52, 256, 256);
     }
 
     private void renderProgressArrow(GuiGraphicsExtractor guiGraphics, int x, int y) {
         if(menu.isCraftingActive())
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, MACHINE_SPRITES_TEXTURE, x + 103, y + 34, 0, 58, menu.getScaledProgressArrowSize(), 17, 256, 256);
+            guiGraphics.blit(GuiPipeline.TEXTURED, MACHINE_SPRITES_TEXTURE, x + 103, y + 34, 0, 58, menu.getScaledProgressArrowSize(), 17, 256, 256);
     }
 
     @Override

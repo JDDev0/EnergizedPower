@@ -56,13 +56,13 @@ public class CrystalGrowthChamberMenu extends ConfigurableIOUpgradableEnergyStor
         );
 
         ItemCapabilityMenuHelper.getEnergizedPowerItemStackHandlerCapability(this.level, this.blockEntity).ifPresent(itemHandler -> {
-            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 0, 48, 35) {
+            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 0, 48, 35, Slot.Section.INPUT) {
                 @Override
                 public boolean isActive() {
                     return super.isActive() && !isInUpgradeModuleView();
                 }
             });
-            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 1, 124, 35) {
+            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 1, 124, 35, Slot.Section.RESULT) {
                 @Override
                 public boolean isActive() {
                     return super.isActive() && !isInUpgradeModuleView();

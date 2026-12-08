@@ -53,19 +53,19 @@ public class PulverizerMenu extends ConfigurableIOUpgradableEnergyStorageMenu<Pu
         );
 
         ItemCapabilityMenuHelper.getEnergizedPowerItemStackHandlerCapability(this.level, this.blockEntity).ifPresent(itemHandler -> {
-            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 0, 43, 35) {
+            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 0, 43, 35, Slot.Section.INPUT) {
                 @Override
                 public boolean isActive() {
                     return super.isActive() && !isInUpgradeModuleView();
                 }
             });
-            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 1, 107, 35) {
+            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 1, 107, 35, Slot.Section.RESULT) {
                 @Override
                 public boolean isActive() {
                     return super.isActive() && !isInUpgradeModuleView();
                 }
             });
-            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 2, 134, 35) {
+            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 2, 134, 35, Slot.Section.RESULT) {
                 @Override
                 public boolean isActive() {
                     return super.isActive() && !isInUpgradeModuleView();

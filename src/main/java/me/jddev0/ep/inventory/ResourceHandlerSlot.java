@@ -15,8 +15,8 @@ public class ResourceHandlerSlot extends Slot {
     private final ItemSlotSetter slotSetter;
     private ItemStack cachedStack = null;
 
-    public ResourceHandlerSlot(IEnergizedPowerItemStackHandler handler, ItemSlotSetter slotSetter, int index, int x, int y) {
-        super(EMPTY_INVENTORY, index, x, y);
+    public ResourceHandlerSlot(IEnergizedPowerItemStackHandler handler, ItemSlotSetter slotSetter, int index, int x, int y, Section section) {
+        super(EMPTY_INVENTORY, index, x, y, section);
 
         this.handler = handler;
         this.slotSetter = slotSetter;

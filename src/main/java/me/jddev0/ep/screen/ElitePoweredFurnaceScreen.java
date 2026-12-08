@@ -3,7 +3,7 @@ package me.jddev0.ep.screen;
 import me.jddev0.ep.api.EPAPI;
 import me.jddev0.ep.screen.base.ConfigurableIOUpgradableEnergyStorageContainerScreen;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
@@ -26,7 +26,7 @@ public class ElitePoweredFurnaceScreen
         int y = (height - imageHeight) / 2;
 
         if(menu.hasXPExtractionUpgradeModule()) {
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, MACHINE_SPRITES_TEXTURE, x + 205, y + 16, 116, 0, 18, 54, 256, 256);
+            guiGraphics.blit(GuiPipeline.TEXTURED, MACHINE_SPRITES_TEXTURE, x + 205, y + 16, 116, 0, 18, 54, 256, 256);
             renderFluidMeterContent(guiGraphics, menu.getFluid(), menu.getTankCapacity(), x + 206, y + 17, 16, 52);
             renderFluidMeterOverlay(guiGraphics, x, y);
         }
@@ -35,13 +35,13 @@ public class ElitePoweredFurnaceScreen
     }
 
     private void renderFluidMeterOverlay(GuiGraphicsExtractor guiGraphics, int x, int y) {
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, MACHINE_SPRITES_TEXTURE, x + 206, y + 17, 16, 0, 16, 52, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, MACHINE_SPRITES_TEXTURE, x + 206, y + 17, 16, 0, 16, 52, 256, 256);
     }
 
     private void renderProgressArrows(GuiGraphicsExtractor guiGraphics, int x, int y) {
         for(int i = 0;i < 7;i++)
             if(menu.isCraftingActive(i))
-                guiGraphics.blit(RenderPipelines.GUI_TEXTURED, MACHINE_SPRITES_TEXTURE, x + 36 + 24 * i, y + 35, 0, 79, 12, menu.getScaledProgressArrowSize(i), 256, 256);
+                guiGraphics.blit(GuiPipeline.TEXTURED, MACHINE_SPRITES_TEXTURE, x + 36 + 24 * i, y + 35, 0, 79, 12, menu.getScaledProgressArrowSize(i), 256, 256);
     }
 
     @Override

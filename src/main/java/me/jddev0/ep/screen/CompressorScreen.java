@@ -5,7 +5,7 @@ import me.jddev0.ep.screen.base.ConfigurableIOUpgradableEnergyStorageContainerSc
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
@@ -30,6 +30,6 @@ public class CompressorScreen extends ConfigurableIOUpgradableEnergyStorageConta
 
     private void renderProgressArrow(GuiGraphicsExtractor drawContext, int x, int y) {
         if(menu.isCraftingActive())
-            drawContext.blit(RenderPipelines.GUI_TEXTURED, MACHINE_SPRITES_TEXTURE, x + 79, y + 30, 16, 79, menu.getScaledProgressArrowSize(), 25, 256, 256);
+            drawContext.blit(GuiPipeline.TEXTURED, MACHINE_SPRITES_TEXTURE, x + 79, y + 30, 16, 79, menu.getScaledProgressArrowSize(), 25, 256, 256);
     }
 }

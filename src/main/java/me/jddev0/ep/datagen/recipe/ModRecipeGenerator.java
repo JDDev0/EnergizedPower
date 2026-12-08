@@ -3250,6 +3250,16 @@ public class ModRecipeGenerator extends RecipeProvider {
         addCrusherRecipe(ingredientOf(Items.POLISHED_SULFUR, Items.SULFUR_BRICKS,
                         Items.CHISELED_SULFUR), itemStackOf(Items.SULFUR),
                 "sulfur_variants");
+
+        addCrusherRecipe(ingredientOf(Items.POLISHED_CALCITE, Items.POLISHED_CALCITE_BRICKS,
+                        Items.CALCITE_PILLAR), itemStackOf(Items.CALCITE),
+                "calcite_variants");
+
+        addCrusherRecipe(ingredientOf(Items.PACKED_ICE_BRICKS, Items.CHISELED_PACKED_ICE), itemStackOf(Items.PACKED_ICE),
+                "packed_ice_variants");
+
+        addCrusherRecipe(ingredientOf(Items.SNOW_BRICKS), itemStackOf(Items.SNOW_BLOCK),
+                "snow_variants");
     }
 
     private void buildPulverizerRecipes() {
@@ -3809,8 +3819,8 @@ public class ModRecipeGenerator extends RecipeProvider {
     }
 
     private void buildHeatGeneratorRecipes() {
-        addHeatGeneratorRecipe(Fluids.FLOWING_LAVA, 15, "flowing_lava");
-        addHeatGeneratorRecipe(Fluids.LAVA, 25, "still_lava");
+        addHeatGeneratorRecipe(Fluids.LAVA, false, 15, "flowing_lava");
+        addHeatGeneratorRecipe(Fluids.LAVA, true, 25, "still_lava");
     }
 
     private void buildThermalGeneratorRecipes() {
@@ -4575,30 +4585,30 @@ public class ModRecipeGenerator extends RecipeProvider {
         this.output.accept(getKey(recipeId), recipe, null);
     }
 
-    private void addHeatGeneratorRecipe(Fluid input, int energyProduction,
+    private void addHeatGeneratorRecipe(Fluid input, boolean sourceFluid, int energyProduction,
                                                String recipeIngredientName) {
         addHeatGeneratorRecipe(new Fluid[] {
                 input
-        }, energyProduction, recipeIngredientName);
+        }, sourceFluid, energyProduction, recipeIngredientName);
     }
-    private void addHeatGeneratorRecipe(Fluid[] input, int energyProduction,
+    private void addHeatGeneratorRecipe(Fluid[] input, boolean sourceFluid, int energyProduction,
                                         String recipeIngredientName) {
-        addHeatGeneratorRecipe(Arrays.asList(input), energyProduction, recipeIngredientName);
+        addHeatGeneratorRecipe(Arrays.asList(input), sourceFluid, energyProduction, recipeIngredientName);
     }
-    private void addHeatGeneratorRecipe(List<Fluid> input, int energyProduction,
+    private void addHeatGeneratorRecipe(List<Fluid> input, boolean sourceFluid, int energyProduction,
                                         String recipeIngredientName) {
-        addHeatGeneratorRecipe(FluidIngredient.of(input), energyProduction, recipeIngredientName);
+        addHeatGeneratorRecipe(FluidIngredient.of(input), sourceFluid, energyProduction, recipeIngredientName);
     }
-    private void addHeatGeneratorRecipe(TagKey<Fluid> input, int energyProduction,
+    private void addHeatGeneratorRecipe(TagKey<Fluid> input, boolean sourceFluid, int energyProduction,
                                         String recipeIngredientName) {
-        addHeatGeneratorRecipe(FluidIngredient.of(input), energyProduction, recipeIngredientName);
+        addHeatGeneratorRecipe(FluidIngredient.of(input), sourceFluid, energyProduction, recipeIngredientName);
     }
-    private void addHeatGeneratorRecipe(FluidIngredient input, int energyProduction,
+    private void addHeatGeneratorRecipe(FluidIngredient input, boolean sourceFluid, int energyProduction,
                                         String recipeIngredientName) {
         Identifier recipeId = EPAPI.id("heat_generator/" +
                 "energy_production_from_" + recipeIngredientName);
 
-        HeatGeneratorRecipe recipe = new HeatGeneratorRecipe(input, energyProduction);
+        HeatGeneratorRecipe recipe = new HeatGeneratorRecipe(input, sourceFluid, energyProduction);
         this.output.accept(getKey(recipeId), recipe, null);
     }
 

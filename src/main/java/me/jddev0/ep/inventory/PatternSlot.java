@@ -10,8 +10,8 @@ import net.minecraft.world.item.ItemStack;
 public class PatternSlot extends Slot {
     private final BooleanSupplier isEnabled;
 
-    public PatternSlot(Container container, int slot, int x, int y, BooleanSupplier isEnabled) {
-        super(container, slot, x, y);
+    public PatternSlot(Container container, int slot, int x, int y, Section section, BooleanSupplier isEnabled) {
+        super(container, slot, x, y, section);
 
         this.isEnabled = isEnabled;
     }

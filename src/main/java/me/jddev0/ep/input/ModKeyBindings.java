@@ -8,6 +8,7 @@ import me.jddev0.ep.networking.packet.UseTeleporterC2SPacket;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingContext;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -24,7 +25,7 @@ public final class ModKeyBindings {
     public static final String KEY_TELEPORTER_USE = "key.energizedpower.teleporter.use";
 
     public static final KeyMapping TELEPORTER_USE_KEY = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-            KEY_TELEPORTER_USE, InputConstants.Type.KEYBOARD, InputConstants.KEY_V, KEY_CATEGORY_ENERGIZED_POWER));
+            KEY_TELEPORTER_USE, InputConstants.Type.KEYBOARD, InputConstants.KEY_V, KEY_CATEGORY_ENERGIZED_POWER), KeyMappingContext.IN_GAME);
 
     public static void register() {
         ClientTickEvents.END_CLIENT_TICK.register(ModKeyBindings::checkTeleporterUseKey);

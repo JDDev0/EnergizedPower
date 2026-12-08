@@ -73,37 +73,37 @@ public class AdvancedPoweredFurnaceMenu extends ConfigurableIOUpgradableEnergySt
         );
 
         ItemCapabilityMenuHelper.getEnergizedPowerItemStackHandlerCapability(this.level, this.blockEntity).ifPresent(itemHandler -> {
-            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 0, 44, 17) {
+            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 0, 44, 17, Slot.Section.INPUT) {
                 @Override
                 public boolean isActive() {
                     return super.isActive() && !isInUpgradeModuleView();
                 }
             });
-            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 1, 80, 17) {
+            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 1, 80, 17, Slot.Section.INPUT) {
                 @Override
                 public boolean isActive() {
                     return super.isActive() && !isInUpgradeModuleView();
                 }
             });
-            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 2, 116, 17) {
+            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 2, 116, 17, Slot.Section.INPUT) {
                 @Override
                 public boolean isActive() {
                     return super.isActive() && !isInUpgradeModuleView();
                 }
             });
-            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 3, 44, 53) {
+            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 3, 44, 53, Slot.Section.RESULT) {
                 @Override
                 public boolean isActive() {
                     return super.isActive() && !isInUpgradeModuleView();
                 }
             });
-            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 4, 80, 53) {
+            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 4, 80, 53, Slot.Section.RESULT) {
                 @Override
                 public boolean isActive() {
                     return super.isActive() && !isInUpgradeModuleView();
                 }
             });
-            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 5, 116, 53) {
+            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 5, 116, 53, Slot.Section.RESULT) {
                 @Override
                 public boolean isActive() {
                     return super.isActive() && !isInUpgradeModuleView();

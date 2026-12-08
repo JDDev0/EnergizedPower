@@ -8,8 +8,8 @@ import me.jddev0.ep.screen.base.EnergizedPowerBaseContainerScreen;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -50,7 +50,7 @@ public class CreativeBatteryBoxScreen extends EnergizedPowerBaseContainerScreen<
             }
 
             if(clicked)
-                minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.f));
+                minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
         }
 
         return super.mouseClicked(click, doubled);
@@ -63,7 +63,7 @@ public class CreativeBatteryBoxScreen extends EnergizedPowerBaseContainerScreen<
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
 
-        drawContext.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x, y, 0, 0, imageWidth, imageHeight, 256, 256);
+        drawContext.blit(GuiPipeline.TEXTURED, TEXTURE, x, y, 0, 0, imageWidth, imageHeight, 256, 256);
 
         renderCheckboxes(drawContext, x, y, mouseX, mouseY);
         renderCheckboxLabels(drawContext, x, y, mouseX, mouseY);
@@ -73,13 +73,13 @@ public class CreativeBatteryBoxScreen extends EnergizedPowerBaseContainerScreen<
         if(menu.isEnergyProduction()) {
             //Energy Production checkbox
 
-            drawContext.blit(RenderPipelines.GUI_TEXTURED, MACHINE_SPRITES_TEXTURE, x + 10, y + 28, 0, 139, 11, 11, 256, 256);
+            drawContext.blit(GuiPipeline.TEXTURED, MACHINE_SPRITES_TEXTURE, x + 10, y + 28, 0, 139, 11, 11, 256, 256);
         }
 
         if(menu.isEnergyConsumption()) {
             //Energy Consumption checkbox
 
-            drawContext.blit(RenderPipelines.GUI_TEXTURED, MACHINE_SPRITES_TEXTURE, x + 10, y + 46, 0, 139, 11, 11, 256, 256);
+            drawContext.blit(GuiPipeline.TEXTURED, MACHINE_SPRITES_TEXTURE, x + 10, y + 46, 0, 139, 11, 11, 256, 256);
         }
     }
 

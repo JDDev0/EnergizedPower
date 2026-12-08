@@ -54,31 +54,31 @@ public class InductionSmelterMenu extends ConfigurableIOUpgradableEnergyStorageM
         );
 
         ItemCapabilityMenuHelper.getEnergizedPowerItemStackHandlerCapability(this.level, this.blockEntity).ifPresent(itemHandler -> {
-            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 0, 36, 37) {
+            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 0, 36, 37, Slot.Section.INPUT) {
                 @Override
                 public boolean isActive() {
                     return super.isActive() && !isInUpgradeModuleView();
                 }
             });
-            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 1, 57, 34) {
+            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 1, 57, 34, Slot.Section.INPUT) {
                 @Override
                 public boolean isActive() {
                     return super.isActive() && !isInUpgradeModuleView();
                 }
             });
-            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 2, 78, 37) {
+            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 2, 78, 37, Slot.Section.INPUT) {
                 @Override
                 public boolean isActive() {
                     return super.isActive() && !isInUpgradeModuleView();
                 }
             });
-            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 3, 141, 25) {
+            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 3, 141, 25, Slot.Section.RESULT) {
                 @Override
                 public boolean isActive() {
                     return super.isActive() && !isInUpgradeModuleView();
                 }
             });
-            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 4, 141, 49) {
+            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 4, 141, 49, Slot.Section.RESULT) {
                 @Override
                 public boolean isActive() {
                     return super.isActive() && !isInUpgradeModuleView();

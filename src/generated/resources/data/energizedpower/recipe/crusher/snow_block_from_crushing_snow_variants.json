@@ -1,0 +1,7 @@
+{
+  "type": "energizedpower:crusher",
+  "ingredient": "minecraft:snow_bricks",
+  "result": {
+    "id": "minecraft:snow_block"
+  }
+}

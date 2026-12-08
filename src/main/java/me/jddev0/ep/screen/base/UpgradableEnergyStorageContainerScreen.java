@@ -9,8 +9,9 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -98,7 +99,7 @@ public abstract class UpgradableEnergyStorageContainerScreen<T extends AbstractC
         clicked |= mouseClickedConfiguration(mouseX, mouseY, mouseButton);
 
         if(clicked)
-            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.f));
+            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
 
         return super.mouseClicked(click, doubled);
     }
@@ -113,7 +114,7 @@ public abstract class UpgradableEnergyStorageContainerScreen<T extends AbstractC
         int y = (height - imageHeight) / 2;
 
         if(menu.isInUpgradeModuleView()) {
-            drawContext.blit(RenderPipelines.GUI_TEXTURED, UPGRADE_VIEW_TEXTURE, x, y, 0, 0, imageWidth, imageHeight, 256, 256);
+            drawContext.blit(GuiPipeline.TEXTURED, UPGRADE_VIEW_TEXTURE, x, y, 0, 0, imageWidth, imageHeight, 256, 256);
         }else {
             extractBackgroundNormalView(drawContext, mouseX, mouseY, a);
         }
@@ -124,18 +125,19 @@ public abstract class UpgradableEnergyStorageContainerScreen<T extends AbstractC
     protected void renderConfiguration(GuiGraphicsExtractor drawContext, int x, int y, int mouseX, int mouseY) {
         //Upgrade view
         if(isHovering(-22, 2, 20, 20, mouseX, mouseY)) {
-            drawContext.blit(RenderPipelines.GUI_TEXTURED, CONFIGURATION_ICONS_TEXTURE, x - 22, y + 2, 40, 80, 20, 20, 256, 256);
+            drawContext.blit(GuiPipeline.TEXTURED, CONFIGURATION_ICONS_TEXTURE, x - 22, y + 2, 40, 80, 20, 20, 256, 256);
         }else if(menu.isInUpgradeModuleView()) {
-            drawContext.blit(RenderPipelines.GUI_TEXTURED, CONFIGURATION_ICONS_TEXTURE, x - 22, y + 2, 20, 80, 20, 20, 256, 256);
+            drawContext.blit(GuiPipeline.TEXTURED, CONFIGURATION_ICONS_TEXTURE, x - 22, y + 2, 20, 80, 20, 20, 256, 256);
         }else {
-            drawContext.blit(RenderPipelines.GUI_TEXTURED, CONFIGURATION_ICONS_TEXTURE, x - 22, y + 2, 0, 80, 20, 20, 256, 256);
+            drawContext.blit(GuiPipeline.TEXTURED, CONFIGURATION_ICONS_TEXTURE, x - 22, y + 2, 0, 80, 20, 20, 256, 256);
         }
     }
 
     protected void extractTooltipNormalView(GuiGraphicsExtractor drawContext, int mouseX, int mouseY) {}
 
     protected void extractTooltipUpgradeView(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        if(this.hoveredSlot instanceof UpgradeModuleSlot upgradeModuleSlot && !upgradeModuleSlot.hasItem() &&
+        SlotWidget hoveredSlot = this.getHoveredSlot();
+        if(hoveredSlot != null && hoveredSlot.slot() instanceof UpgradeModuleSlot upgradeModuleSlot && !upgradeModuleSlot.hasItem() &&
                 upgradeModuleSlot.container instanceof UpgradeModuleInventory upgradeModuleInventory) {
             UpgradeModuleModifier[] upgradeModuleModifierSlots = upgradeModuleInventory.getUpgradeModifierSlots();
             int slotIndex = upgradeModuleSlot.getContainerSlot();

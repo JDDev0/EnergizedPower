@@ -16,8 +16,8 @@ import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
 import net.fabricmc.fabric.api.transfer.v1.storage.StorageView;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -83,7 +83,7 @@ public class FluidTankScreen extends EnergizedPowerBaseContainerScreen<FluidTank
         }
 
         if(clicked)
-            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.f));
+            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
 
         return super.mouseClicked(click, doubled);
     }
@@ -95,7 +95,7 @@ public class FluidTankScreen extends EnergizedPowerBaseContainerScreen<FluidTank
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
 
-        drawContext.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x, y, 0, 0, imageWidth, imageHeight, 256, 256);
+        drawContext.blit(GuiPipeline.TEXTURED, TEXTURE, x, y, 0, 0, imageWidth, imageHeight, 256, 256);
 
         for(int i = 0;i < 2;i++) {
             if(i == 0)
@@ -106,21 +106,21 @@ public class FluidTankScreen extends EnergizedPowerBaseContainerScreen<FluidTank
             renderFluidMeterOverlay(drawContext, x, y, i);
         }
 
-        renderCheckboxes(drawContext, x, y, mouseX, mouseY);
+        renderCheckboxes(drawContext, x, y);
     }
 
     private void renderFluidMeterOverlay(GuiGraphicsExtractor drawContext, int x, int y, int tank) {
         if(tank == 0)
-            drawContext.blit(RenderPipelines.GUI_TEXTURED, MACHINE_SPRITES_TEXTURE, x + 80, y + 17, 16, 0, 16, 52, 256, 256);
+            drawContext.blit(GuiPipeline.TEXTURED, MACHINE_SPRITES_TEXTURE, x + 80, y + 17, 16, 0, 16, 52, 256, 256);
         else if(tank == 1)
-            drawContext.blit(RenderPipelines.GUI_TEXTURED, MACHINE_SPRITES_TEXTURE, x + 152, y + 35, 0, 167, 16, 16, 256, 256);
+            drawContext.blit(GuiPipeline.TEXTURED, MACHINE_SPRITES_TEXTURE, x + 152, y + 35, 0, 167, 16, 16, 256, 256);
     }
 
-    private void renderCheckboxes(GuiGraphicsExtractor drawContext, int x, int y, int mouseX, int mouseY) {
+    private void renderCheckboxes(GuiGraphicsExtractor drawContext, int x, int y) {
         if(menu.isIgnoreNBT()) {
             //Ignore NBT checkbox
 
-            drawContext.blit(RenderPipelines.GUI_TEXTURED, MACHINE_SPRITES_TEXTURE, x + 158, y + 16, 0, 139, 11, 11, 256, 256);
+            drawContext.blit(GuiPipeline.TEXTURED, MACHINE_SPRITES_TEXTURE, x + 158, y + 16, 0, 139, 11, 11, 256, 256);
         }
     }
 

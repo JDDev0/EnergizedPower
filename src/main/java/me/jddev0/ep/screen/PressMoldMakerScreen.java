@@ -10,8 +10,8 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -77,7 +77,7 @@ public class PressMoldMakerScreen extends EnergizedPowerBaseContainerScreen<Pres
             }
 
             if(clicked)
-                minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.f));
+                minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
         }
 
         return super.mouseClicked(click, doubled);
@@ -90,7 +90,7 @@ public class PressMoldMakerScreen extends EnergizedPowerBaseContainerScreen<Pres
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
 
-        drawContext.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x, y, 0, 0, imageWidth, imageHeight, 256, 256);
+        drawContext.blit(GuiPipeline.TEXTURED, TEXTURE, x, y, 0, 0, imageWidth, imageHeight, 256, 256);
 
         renderButtons(drawContext, x, y, mouseX, mouseY);
     }
@@ -104,9 +104,9 @@ public class PressMoldMakerScreen extends EnergizedPowerBaseContainerScreen<Pres
 
             if(menu.getRecipeList().get(i).getSecond()) {
                 if(isHovering(btnX, btnY, 20, 20, mouseX, mouseY)) {
-                    drawContext.blit(RenderPipelines.GUI_TEXTURED, MACHINE_SPRITES_TEXTURE, x + btnX, y + btnY, 0, 211, 20, 20, 256, 256);
+                    drawContext.blit(GuiPipeline.TEXTURED, MACHINE_SPRITES_TEXTURE, x + btnX, y + btnY, 0, 211, 20, 20, 256, 256);
                 }else {
-                    drawContext.blit(RenderPipelines.GUI_TEXTURED, MACHINE_SPRITES_TEXTURE, x + btnX, y + btnY, 0, 231, 20, 20, 256, 256);
+                    drawContext.blit(GuiPipeline.TEXTURED, MACHINE_SPRITES_TEXTURE, x + btnX, y + btnY, 0, 231, 20, 20, 256, 256);
                 }
             }
 
@@ -123,18 +123,18 @@ public class PressMoldMakerScreen extends EnergizedPowerBaseContainerScreen<Pres
         //Up button
         if(scrollIndexOffset > 0) {
             if(isHovering(155, 19, 11, 12, mouseX, mouseY)) {
-                drawContext.blit(RenderPipelines.GUI_TEXTURED, MACHINE_SPRITES_TEXTURE, x + 155, y + 19, 11, 187, 11, 12, 256, 256);
+                drawContext.blit(GuiPipeline.TEXTURED, MACHINE_SPRITES_TEXTURE, x + 155, y + 19, 11, 187, 11, 12, 256, 256);
             }else {
-                drawContext.blit(RenderPipelines.GUI_TEXTURED, MACHINE_SPRITES_TEXTURE, x + 155, y + 19, 11, 199, 11, 12, 256, 256);
+                drawContext.blit(GuiPipeline.TEXTURED, MACHINE_SPRITES_TEXTURE, x + 155, y + 19, 11, 199, 11, 12, 256, 256);
             }
         }
 
         //Down button
         if(scrollIndexOffset + 8 < menu.getRecipeList().size()) {
             if(isHovering(155, 55, 11, 12, mouseX, mouseY)) {
-                drawContext.blit(RenderPipelines.GUI_TEXTURED, MACHINE_SPRITES_TEXTURE, x + 155, y + 55, 0, 187, 11, 12, 256, 256);
+                drawContext.blit(GuiPipeline.TEXTURED, MACHINE_SPRITES_TEXTURE, x + 155, y + 55, 0, 187, 11, 12, 256, 256);
             }else {
-                drawContext.blit(RenderPipelines.GUI_TEXTURED, MACHINE_SPRITES_TEXTURE, x + 155, y + 55, 0, 199, 11, 12, 256, 256);
+                drawContext.blit(GuiPipeline.TEXTURED, MACHINE_SPRITES_TEXTURE, x + 155, y + 55, 0, 199, 11, 12, 256, 256);
             }
         }
     }

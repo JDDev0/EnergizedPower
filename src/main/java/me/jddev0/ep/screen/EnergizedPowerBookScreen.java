@@ -11,13 +11,13 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.GameNarrator;
 import net.minecraft.client.gui.ActiveTextCollector;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.TextAlignment;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.PageButton;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.ClickEvent;
@@ -217,8 +217,8 @@ public class EnergizedPowerBookScreen extends Screen {
     }
 
     private void updateButtonVisibility() {
-        forwardButton.visible = currentPage < getPageCount() - 1;
-        backButton.visible = currentPage > 0;
+        forwardButton.setVisible(currentPage < getPageCount() - 1);
+        backButton.setVisible(currentPage > 0);
     }
 
     @Override
@@ -234,7 +234,7 @@ public class EnergizedPowerBookScreen extends Screen {
                 backButton.onPress(input);
 
                 if(currentPage != oldCurrentPage)
-                    minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1.f));
+                    minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN));
 
                 yield true;
             }
@@ -242,7 +242,7 @@ public class EnergizedPowerBookScreen extends Screen {
                 forwardButton.onPress(input);
 
                 if(currentPage != oldCurrentPage)
-                    minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1.f));
+                    minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN));
 
                 yield true;
             }
@@ -303,7 +303,7 @@ public class EnergizedPowerBookScreen extends Screen {
                 return setPage(i);
             }finally {
                 if(currentPage != oldCurrentPage)
-                    minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1.f));
+                    minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN));
             }
         }
 
@@ -320,8 +320,8 @@ public class EnergizedPowerBookScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor drawContext, int mouseX, int mouseY, float delta) {
-        super.extractBackground(drawContext, mouseX, mouseY, delta);
+    public void extractBackground(GuiGraphicsExtractor drawContext) {
+        super.extractBackground(drawContext);
 
         ActiveTextCollector textDrawer = drawContext.textRenderer(GuiGraphicsExtractor.HoveredTextEffects.TOOLTIP_AND_CURSOR);
 
@@ -330,11 +330,11 @@ public class EnergizedPowerBookScreen extends Screen {
 
         int startX = (width - 226) / 2;
         if(currentPage == 0) {
-            drawContext.blit(RenderPipelines.GUI_TEXTURED, FRONT_COVER, startX, 2, 0, 0, 226, 230, 256, 256);
+            drawContext.blit(GuiPipeline.TEXTURED, FRONT_COVER, startX, 2, 0, 0, 226, 230, 256, 256);
         }else if(currentPage == getPageCount() - 1) {
-            drawContext.blit(RenderPipelines.GUI_TEXTURED, BACK_COVER, startX, 2, 0, 0, 226, 230, 256, 256);
+            drawContext.blit(GuiPipeline.TEXTURED, BACK_COVER, startX, 2, 0, 0, 226, 230, 256, 256);
         }else {
-            drawContext.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, startX, 2, 0, 0, 226, 230, 256, 256);
+            drawContext.blit(GuiPipeline.TEXTURED, TEXTURE, startX, 2, 0, 0, 226, 230, 256, 256);
         }
 
         if(!isCurrentPageCached) {
@@ -482,7 +482,7 @@ public class EnergizedPowerBookScreen extends Screen {
             y = (int)((230 - 256 * scaleFactor) * .5f) + 2;
 
         drawContext.pose().scale(scaleFactor, scaleFactor);
-        drawContext.blit(RenderPipelines.GUI_TEXTURED, image, (int)((width / scaleFactor - 256) * .5f), (int)(y / scaleFactor), 0, 0, 256, 256, 256, 256);
+        drawContext.blit(GuiPipeline.TEXTURED, image, (int)((width / scaleFactor - 256) * .5f), (int)(y / scaleFactor), 0, 0, 256, 256, 256, 256);
         drawContext.pose().scale(1/scaleFactor, 1/scaleFactor);
     }
 

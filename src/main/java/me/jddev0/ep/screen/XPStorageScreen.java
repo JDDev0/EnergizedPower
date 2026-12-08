@@ -7,8 +7,8 @@ import me.jddev0.ep.networking.packet.InsertExtractXPFromXPStorageC2SPacket;
 import me.jddev0.ep.screen.base.EnergizedPowerBaseContainerScreen;
 import me.jddev0.ep.util.XPUtils;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -75,7 +75,7 @@ public class XPStorageScreen extends EnergizedPowerBaseContainerScreen<XPStorage
             }
 
             if(clicked)
-                minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.f));
+                minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
         }
 
         return super.mouseClicked(click, doubled);
@@ -88,7 +88,7 @@ public class XPStorageScreen extends EnergizedPowerBaseContainerScreen<XPStorage
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
 
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x, y, 0, 0, imageWidth, imageHeight, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, TEXTURE, x, y, 0, 0, imageWidth, imageHeight, 256, 256);
 
         renderXPBar(guiGraphics, x, y);
 
@@ -107,7 +107,7 @@ public class XPStorageScreen extends EnergizedPowerBaseContainerScreen<XPStorage
 
         int xpBarProgress = (int)Math.max(0, (double)(menu.getXPAmount() - XPUtils.getTotalXPFromLevel(xpLevel)) / XPUtils.getXpNeededForNextLevel(xpLevel) * 162);
         if(xpBarProgress > 0)
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, MACHINE_SPRITES_TEXTURE, x + 7, y + 49, 0, 251, xpBarProgress, 5, 256, 256);
+            guiGraphics.blit(GuiPipeline.TEXTURED, MACHINE_SPRITES_TEXTURE, x + 7, y + 49, 0, 251, xpBarProgress, 5, 256, 256);
     }
 
     private void renderButtons(GuiGraphicsExtractor guiGraphics, int x, int y, int mouseX, int mouseY) {
@@ -118,19 +118,19 @@ public class XPStorageScreen extends EnergizedPowerBaseContainerScreen<XPStorage
             if(isHovering(45, 16 + yPosDelta, 13, 14, mouseX, mouseY)) {
                 //+/-1 buttons
 
-                guiGraphics.blit(RenderPipelines.GUI_TEXTURED, MACHINE_SPRITES_TEXTURE, x + 45, y + 16 + yPosDelta, 92, 193 + vPosDelta, 13, 14, 256, 256);
+                guiGraphics.blit(GuiPipeline.TEXTURED, MACHINE_SPRITES_TEXTURE, x + 45, y + 16 + yPosDelta, 92, 193 + vPosDelta, 13, 14, 256, 256);
             }else if(isHovering(60, 16 + yPosDelta, 18, 14, mouseX, mouseY)) {
                 //+/-10 buttons
 
-                guiGraphics.blit(RenderPipelines.GUI_TEXTURED, MACHINE_SPRITES_TEXTURE, x + 60, y + 16 + yPosDelta, 105, 193 + vPosDelta, 18, 14, 256, 256);
+                guiGraphics.blit(GuiPipeline.TEXTURED, MACHINE_SPRITES_TEXTURE, x + 60, y + 16 + yPosDelta, 105, 193 + vPosDelta, 18, 14, 256, 256);
             }else if(isHovering(80, 16 + yPosDelta, 24, 14, mouseX, mouseY)) {
                 //+/-100 buttons
 
-                guiGraphics.blit(RenderPipelines.GUI_TEXTURED, MACHINE_SPRITES_TEXTURE, x + 80, y + 16 + yPosDelta, 123, 193 + vPosDelta, 24, 14, 256, 256);
+                guiGraphics.blit(GuiPipeline.TEXTURED, MACHINE_SPRITES_TEXTURE, x + 80, y + 16 + yPosDelta, 123, 193 + vPosDelta, 24, 14, 256, 256);
             }else if(isHovering(106, 16 + yPosDelta, 26, 14, mouseX, mouseY)) {
                 //+/-MAX buttons
 
-                guiGraphics.blit(RenderPipelines.GUI_TEXTURED, MACHINE_SPRITES_TEXTURE, x + 106, y + 16 + yPosDelta, 147, 193 + vPosDelta, 26, 14, 256, 256);
+                guiGraphics.blit(GuiPipeline.TEXTURED, MACHINE_SPRITES_TEXTURE, x + 106, y + 16 + yPosDelta, 147, 193 + vPosDelta, 26, 14, 256, 256);
             }
         }
     }

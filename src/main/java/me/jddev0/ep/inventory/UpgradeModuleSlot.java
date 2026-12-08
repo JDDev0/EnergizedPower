@@ -11,7 +11,7 @@ public class UpgradeModuleSlot extends Slot {
     private final BooleanSupplier active;
 
     public UpgradeModuleSlot(Container container, int slot, int x, int y, BooleanSupplier active) {
-        super(container, slot, x, y);
+        super(container, slot, x, y, Section.CONTAINER);
 
         this.active = active;
     }

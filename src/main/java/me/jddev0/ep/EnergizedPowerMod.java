@@ -1,7 +1,6 @@
 package me.jddev0.ep;
 
 import me.jddev0.ep.block.EPBlocks;
-import me.jddev0.ep.block.behavior.ModBlockBehaviors;
 import me.jddev0.ep.block.entity.EPBlockEntities;
 import me.jddev0.ep.component.EPDataComponentTypes;
 import me.jddev0.ep.config.ModConfigs;
@@ -54,8 +53,6 @@ public class EnergizedPowerMod implements ModInitializer {
         EPEntityTypes.register();
 
         EPFluids.register();
-
-        ModBlockBehaviors.register();
 
         EPCreativeModeTab.register();
         addCreativeTab();

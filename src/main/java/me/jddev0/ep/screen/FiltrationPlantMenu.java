@@ -57,25 +57,25 @@ public class FiltrationPlantMenu extends ConfigurableIOUpgradableEnergyStorageMe
         );
 
         ItemCapabilityMenuHelper.getEnergizedPowerItemStackHandlerCapability(this.level, this.blockEntity).ifPresent(itemHandler -> {
-            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 0, 62, 44) {
+            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 0, 62, 44, Slot.Section.INPUT) {
                 @Override
                 public boolean isActive() {
                     return super.isActive() && !isInUpgradeModuleView();
                 }
             });
-            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 1, 134, 44) {
+            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 1, 134, 44, Slot.Section.INPUT) {
                 @Override
                 public boolean isActive() {
                     return super.isActive() && !isInUpgradeModuleView();
                 }
             });
-            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 2, 89, 44) {
+            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 2, 89, 44, Slot.Section.RESULT) {
                 @Override
                 public boolean isActive() {
                     return super.isActive() && !isInUpgradeModuleView();
                 }
             });
-            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 3, 107, 44) {
+            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 3, 107, 44, Slot.Section.RESULT) {
                 @Override
                 public boolean isActive() {
                     return super.isActive() && !isInUpgradeModuleView();

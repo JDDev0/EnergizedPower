@@ -4,7 +4,11 @@ import me.jddev0.ep.api.EPAPI;
 import me.jddev0.ep.block.EPBlocks;
 import me.jddev0.ep.item.EPItems;
 import net.minecraft.core.Registry;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -19,15 +23,28 @@ import java.util.function.Function;
 public final class EPFluids {
     private EPFluids() {}
 
-    public static final FlowingFluid DIRTY_WATER = registerFluid("dirty_water", new DirtyWaterFluid.Source());
-    public static final FlowingFluid FLOWING_DIRTY_WATER = registerFluid("flowing_dirty_water", new DirtyWaterFluid.Flowing());
+    private static final ResourceKey<Item> DIRTY_WATER_BUCKET_ITEM_ID = ResourceKey.create(Registries.ITEM, EPAPI.id("dirty_water_bucket"));
+
+    public static final FlowingFluid DIRTY_WATER = registerFluid("dirty_water", new DirtyWaterFluid(Fluid.Properties.of().
+            bucketItem(DIRTY_WATER_BUCKET_ITEM_ID).
+            soundEvent(SoundEvents.BUCKET_FILL).
+            dripParticle(ParticleTypes.DRIPPING_WATER).
+            explosionResistance(100.f).
+            drag(.75f).
+            fallDistanceMultiplier(0.f)));
     public static final LiquidBlock DIRTY_WATER_BLOCK = createBlock("dirty_water",
             props -> new DirtyWaterFluidBlock(DIRTY_WATER, props), BlockBehaviour.Properties.ofFullCopy(Blocks.WATER));
     public static final BucketItem DIRTY_WATER_BUCKET_ITEM = createItem("dirty_water_bucket",
             DIRTY_WATER, new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1));
 
-    public static final FlowingFluid LIQUID_XP = registerFluid("liquid_xp", new LiquidXPFluid.Source());
-    public static final FlowingFluid FLOWING_LIQUID_XP = registerFluid("flowing_liquid_xp", new LiquidXPFluid.Flowing());
+    private static final ResourceKey<Item> LIQUID_XP_BUCKET_ITEM_ID = ResourceKey.create(Registries.ITEM, EPAPI.id("liquid_xp_bucket"));
+
+    public static final FlowingFluid LIQUID_XP = registerFluid("liquid_xp", new LiquidXPFluid(Fluid.Properties.of().
+            bucketItem(LIQUID_XP_BUCKET_ITEM_ID).
+            soundEvent(SoundEvents.BUCKET_FILL).
+            explosionResistance(100.f).
+            drag(.5f).
+            fallDistanceMultiplier(.5f)));
     public static final LiquidBlock LIQUID_XP_BLOCK = createBlock("liquid_xp",
             props -> new LiquidXPFluidBlock(LIQUID_XP, props), BlockBehaviour.Properties.ofFullCopy(Blocks.LAVA).lightLevel(state -> 10));
     public static final BucketItem LIQUID_XP_BUCKET_ITEM = createItem("liquid_xp_bucket",

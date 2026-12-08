@@ -51,7 +51,7 @@ public class CoalEngineMenu extends ConfigurableIOUpgradableEnergyStorageMenu<Co
         );
 
         ItemCapabilityMenuHelper.getEnergizedPowerItemStackHandlerCapability(this.level, this.blockEntity).ifPresent(itemHandler -> {
-            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 0, 80, 44) {
+            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 0, 80, 44, Slot.Section.FUEL) {
                 @Override
                 public boolean isActive() {
                     return super.isActive() && !isInUpgradeModuleView();

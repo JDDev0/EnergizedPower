@@ -8,26 +8,26 @@ import me.jddev0.ep.screen.EPMenuTypes;
 import me.jddev0.ep.screen.XPStorageMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 public enum XPStorageTier {
     TINY("xp_storage_tiny", ModConfigs.COMMON_XP_STORAGE_TINY_CAPACITY.getValue(),
             BlockBehaviour.Properties.of().
-                    requiresCorrectToolForDrops().strength(4.0f, 5.0f).sound(SoundType.METAL)),
+                    requiresCorrectToolForDrops().strength(4.0f, 5.0f).sound(BlockSoundSets.METAL)),
     SMALL("xp_storage_small", ModConfigs.COMMON_XP_STORAGE_SMALL_CAPACITY.getValue(),
             BlockBehaviour.Properties.of().
-                    requiresCorrectToolForDrops().strength(4.0f, 5.0f).sound(SoundType.METAL)),
+                    requiresCorrectToolForDrops().strength(4.0f, 5.0f).sound(BlockSoundSets.METAL)),
     MEDIUM("xp_storage_medium", ModConfigs.COMMON_XP_STORAGE_MEDIUM_CAPACITY.getValue(),
             BlockBehaviour.Properties.of().
-                    requiresCorrectToolForDrops().strength(4.0f, 5.0f).sound(SoundType.METAL)),
+                    requiresCorrectToolForDrops().strength(4.0f, 5.0f).sound(BlockSoundSets.METAL)),
     LARGE("xp_storage_large", ModConfigs.COMMON_XP_STORAGE_LARGE_CAPACITY.getValue(),
             BlockBehaviour.Properties.of().
-                    requiresCorrectToolForDrops().strength(4.0f, 5.0f).sound(SoundType.METAL)),
+                    requiresCorrectToolForDrops().strength(4.0f, 5.0f).sound(BlockSoundSets.METAL)),
     GIANT("xp_storage_giant", ModConfigs.COMMON_XP_STORAGE_GIANT_CAPACITY.getValue(),
             BlockBehaviour.Properties.of().
-                    requiresCorrectToolForDrops().strength(4.0f, 5.0f).sound(SoundType.METAL));
+                    requiresCorrectToolForDrops().strength(4.0f, 5.0f).sound(BlockSoundSets.METAL));
 
     private final String resourceId;
     private final int xpStorageCapacity;

@@ -57,7 +57,7 @@ public class StoneSolidifierMenu extends ConfigurableIOUpgradableEnergyStorageMe
         );
 
         ItemCapabilityMenuHelper.getEnergizedPowerItemStackHandlerCapability(this.level, this.blockEntity).ifPresent(itemHandler -> {
-            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 0, 98, 44) {
+            addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 0, 98, 44, Slot.Section.RESULT) {
                 @Override
                 public boolean isActive() {
                     return super.isActive() && !isInUpgradeModuleView();

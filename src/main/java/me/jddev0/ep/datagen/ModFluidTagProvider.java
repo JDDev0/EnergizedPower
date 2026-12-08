@@ -8,6 +8,7 @@ import net.fabricmc.fabric.api.tag.convention.v2.ConventionalFluidTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.tags.TagAppender;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.material.Fluid;
 
@@ -22,12 +23,13 @@ public class ModFluidTagProvider extends FabricTagsProvider.FluidTagsProvider {
     @Override
     protected void addTags(HolderLookup.Provider lookupProvider) {
         buildTag(CommonFluidTags.DIRTY_WATER).
-                add(EPFluids.DIRTY_WATER,
-                        EPFluids.FLOWING_DIRTY_WATER);
+                add(EPFluids.DIRTY_WATER);
 
         buildTag(ConventionalFluidTags.EXPERIENCE).
-                add(EPFluids.LIQUID_XP,
-                        EPFluids.FLOWING_LIQUID_XP);
+                add(EPFluids.LIQUID_XP);
+
+        buildTag(FluidTags.SWIMMABLE).
+                add(EPFluids.DIRTY_WATER);
     }
 
     private TagBuilderFix buildTag(final TagKey<Fluid> tagKey) {

@@ -1,8 +1,10 @@
 {
 	"required": true,
 	"package": "me.jddev0.ep.mixin",
+	"plugin": "me.jddev0.ep.mixin.EPMixinPlugin",
 	"compatibilityLevel": "JAVA_21",
 	"mixins": [
+		"dispenser.ShearDispenseBehaviorMixin",
 		"entity.ExperienceOrbCountGetterSetter",
 		"entity.PlayerTeleporterCrashFixMixin",
 		"recipe.RepairItemRecipeMixin",

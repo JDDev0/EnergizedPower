@@ -9,7 +9,7 @@ import me.jddev0.ep.networking.ModMessages;
 import me.jddev0.ep.networking.packet.SetIOConfigurationC2SPacket;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -152,11 +152,11 @@ public abstract class ConfigurableIOUpgradableEnergyStorageContainerScreen
 
         //IO Configuration view
         if(isHovering(-22, 74, 20, 20, mouseX, mouseY)) {
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, CONFIGURATION_ICONS_TEXTURE, x - 22, y + 74, 40, 100, 20, 20, 256, 256);
+            guiGraphics.blit(GuiPipeline.TEXTURED, CONFIGURATION_ICONS_TEXTURE, x - 22, y + 74, 40, 100, 20, 20, 256, 256);
         }else if(menu.isInIOConfigurationView()) {
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, CONFIGURATION_ICONS_TEXTURE, x - 22, y + 74, 20, 100, 20, 20, 256, 256);
+            guiGraphics.blit(GuiPipeline.TEXTURED, CONFIGURATION_ICONS_TEXTURE, x - 22, y + 74, 20, 100, 20, 20, 256, 256);
         }else {
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, CONFIGURATION_ICONS_TEXTURE, x - 22, y + 74, 0, 100, 20, 20, 256, 256);
+            guiGraphics.blit(GuiPipeline.TEXTURED, CONFIGURATION_ICONS_TEXTURE, x - 22, y + 74, 0, 100, 20, 20, 256, 256);
         }
 
         if(menu.isInIOConfigurationView())
@@ -164,17 +164,17 @@ public abstract class ConfigurableIOUpgradableEnergyStorageContainerScreen
     }
 
     protected void renderIOConfigurationView(GuiGraphicsExtractor guiGraphics, int x, int y, int mouseX, int mouseY) {
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, ioConfigurationViewTexture, x + ioConfigurationViewX, y + ioConfigurationViewY, 0, 0,
+        guiGraphics.blit(GuiPipeline.TEXTURED, ioConfigurationViewTexture, x + ioConfigurationViewX, y + ioConfigurationViewY, 0, 0,
                 ioConfigurationViewWidth, ioConfigurationViewHeight, 256, 256);
 
         SlotType slotType = menu.getSlotType();
         int ordinal = slotType.ordinal();
 
         if(isHovering(ioConfigurationViewX, ioConfigurationViewY, 20, 20, mouseX, mouseY)) {
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, CONFIGURATION_ICONS_TEXTURE, x + ioConfigurationViewX, y + ioConfigurationViewY, 20 * ordinal, 140,
+            guiGraphics.blit(GuiPipeline.TEXTURED, CONFIGURATION_ICONS_TEXTURE, x + ioConfigurationViewX, y + ioConfigurationViewY, 20 * ordinal, 140,
                     20, 20, 256, 256);
         }else {
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, CONFIGURATION_ICONS_TEXTURE, x + ioConfigurationViewX, y + ioConfigurationViewY, 20 * ordinal, 120,
+            guiGraphics.blit(GuiPipeline.TEXTURED, CONFIGURATION_ICONS_TEXTURE, x + ioConfigurationViewX, y + ioConfigurationViewY, 20 * ordinal, 120,
                     20, 20, 256, 256);
         }
 
@@ -201,13 +201,13 @@ public abstract class ConfigurableIOUpgradableEnergyStorageContainerScreen
             if(isHovering(ioConfigurationViewX + xOffset, ioConfigurationViewY + yOffset, 20, 20, mouseX, mouseY) &&
                     //Prevent highlighting multiple slot groups at once if hovering over an edge
                     mouseOverSlotGroup == null) {
-                guiGraphics.blit(RenderPipelines.GUI_TEXTURED, CONFIGURATION_ICONS_TEXTURE,
+                guiGraphics.blit(GuiPipeline.TEXTURED, CONFIGURATION_ICONS_TEXTURE,
                         x + ioConfigurationViewX + xOffset, y + ioConfigurationViewY + yOffset, 20, buttonVPos,
                         20, 20, 256, 256);
 
                 mouseOverSlotGroup = slotGroup;
             }else {
-                guiGraphics.blit(RenderPipelines.GUI_TEXTURED, CONFIGURATION_ICONS_TEXTURE,
+                guiGraphics.blit(GuiPipeline.TEXTURED, CONFIGURATION_ICONS_TEXTURE,
                         x + ioConfigurationViewX + xOffset, y + ioConfigurationViewY + yOffset, 0, buttonVPos,
                         20, 20, 256, 256);
             }
@@ -318,7 +318,7 @@ public abstract class ConfigurableIOUpgradableEnergyStorageContainerScreen
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int xm, int ym) {
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
         //Do not call super method to prevent the inventory label from being drawn
 
         graphics.text(this.font, this.title, this.titleLabelX, this.titleLabelY, -12566464, false);

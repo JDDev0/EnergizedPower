@@ -17,16 +17,19 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.minecraft.client.color.block.BlockTintSources;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.MenuAccess;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.block.FluidModel;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.MinecartRenderer;
-import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties;
 import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.core.Registry;
+import net.minecraft.core.WritableRegistry;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -55,30 +58,30 @@ public class EnergizedPowerModClient implements ClientModInitializer {
     }
 
     public void registerEntityRenderers() {
-        EntityRenderers.register(EPEntityTypes.BATTERY_BOX_MINECART,
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, EPEntityTypes.BATTERY_BOX_MINECART,
                 entity -> new MinecartRenderer(entity, new ModelLayerLocation(
                         Identifier.fromNamespaceAndPath("minecraft", "chest_minecart"), "main")));
-        EntityRenderers.register(EPEntityTypes.ADVANCED_BATTERY_BOX_MINECART,
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, EPEntityTypes.ADVANCED_BATTERY_BOX_MINECART,
                 entity -> new MinecartRenderer(entity, new ModelLayerLocation(
                         Identifier.fromNamespaceAndPath("minecraft", "chest_minecart"), "main")));
-        EntityRenderers.register(EPEntityTypes.ELITE_BATTERY_BOX_MINECART,
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, EPEntityTypes.ELITE_BATTERY_BOX_MINECART,
                 entity -> new MinecartRenderer(entity, new ModelLayerLocation(
                         Identifier.fromNamespaceAndPath("minecraft", "chest_minecart"), "main")));
     }
 
     public void registerBlockEntityRenderers() {
-        BlockEntityRenderers.register(EPBlockEntities.BASIC_ITEM_CONVEYOR_BELT_ENTITY, ItemConveyorBeltBlockEntityRenderer::new);
-        BlockEntityRenderers.register(EPBlockEntities.FAST_ITEM_CONVEYOR_BELT_ENTITY, ItemConveyorBeltBlockEntityRenderer::new);
-        BlockEntityRenderers.register(EPBlockEntities.EXPRESS_ITEM_CONVEYOR_BELT_ENTITY, ItemConveyorBeltBlockEntityRenderer::new);
-        BlockEntityRenderers.register(EPBlockEntities.TURBO_ITEM_CONVEYOR_BELT_ENTITY, ItemConveyorBeltBlockEntityRenderer::new);
-        BlockEntityRenderers.register(EPBlockEntities.FLUID_TANK_SMALL_ENTITY, FluidTankBlockEntityRenderer::new);
-        BlockEntityRenderers.register(EPBlockEntities.FLUID_TANK_MEDIUM_ENTITY, FluidTankBlockEntityRenderer::new);
-        BlockEntityRenderers.register(EPBlockEntities.FLUID_TANK_LARGE_ENTITY, FluidTankBlockEntityRenderer::new);
-        BlockEntityRenderers.register(EPBlockEntities.CREATIVE_FLUID_TANK_ENTITY, FluidTankBlockEntityRenderer::new);
+        BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?, ?>>)BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, EPBlockEntities.BASIC_ITEM_CONVEYOR_BELT_ENTITY, ItemConveyorBeltBlockEntityRenderer::new);
+        BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?, ?>>)BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, EPBlockEntities.FAST_ITEM_CONVEYOR_BELT_ENTITY, ItemConveyorBeltBlockEntityRenderer::new);
+        BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?, ?>>)BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, EPBlockEntities.EXPRESS_ITEM_CONVEYOR_BELT_ENTITY, ItemConveyorBeltBlockEntityRenderer::new);
+        BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?, ?>>)BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, EPBlockEntities.TURBO_ITEM_CONVEYOR_BELT_ENTITY, ItemConveyorBeltBlockEntityRenderer::new);
+        BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?, ?>>)BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, EPBlockEntities.FLUID_TANK_SMALL_ENTITY, FluidTankBlockEntityRenderer::new);
+        BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?, ?>>)BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, EPBlockEntities.FLUID_TANK_MEDIUM_ENTITY, FluidTankBlockEntityRenderer::new);
+        BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?, ?>>)BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, EPBlockEntities.FLUID_TANK_LARGE_ENTITY, FluidTankBlockEntityRenderer::new);
+        BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?, ?>>)BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, EPBlockEntities.CREATIVE_FLUID_TANK_ENTITY, FluidTankBlockEntityRenderer::new);
     }
 
     public void onRegisterFluidModels() {
-        FluidRenderingRegistry.register(EPFluids.DIRTY_WATER, EPFluids.FLOWING_DIRTY_WATER,
+        FluidRenderingRegistry.register(EPFluids.DIRTY_WATER,
                 new FluidModel.Unbaked(
                         new Material(Identifier.parse("block/water_still")),
                         new Material(Identifier.parse("block/water_flow")),
@@ -88,7 +91,7 @@ public class EnergizedPowerModClient implements ClientModInitializer {
 
         FluidRenderingRegistry.setBlockTransparency(EPFluids.DIRTY_WATER_BLOCK, true);
 
-        FluidRenderingRegistry.register(EPFluids.LIQUID_XP, EPFluids.FLOWING_LIQUID_XP,
+        FluidRenderingRegistry.register(EPFluids.LIQUID_XP,
                 new FluidModel.Unbaked(
                         new Material(EPAPI.id("block/liquid_xp_still")),
                         new Material(EPAPI.id("block/liquid_xp_flow")),
@@ -219,8 +222,8 @@ public class EnergizedPowerModClient implements ClientModInitializer {
     }
 
     public void onRegisterConditionalItemModelProperties() {
-        ConditionalItemModelProperties.ID_MAPPER.put(EPAPI.id("active"), ActiveProperty.CODEC);
-        ConditionalItemModelProperties.ID_MAPPER.put(EPAPI.id("working"), WorkingProperty.CODEC);
+        Registry.register(BuiltInClientRegistries.CONDITIONAL_ITEM_MODEL_PROPERTY_TYPE, EPAPI.id("active"), ActiveProperty.CODEC);
+        Registry.register(BuiltInClientRegistries.CONDITIONAL_ITEM_MODEL_PROPERTY_TYPE, EPAPI.id("working"), WorkingProperty.CODEC);
     }
 
     public void loadBookPages() {
@@ -244,7 +247,7 @@ public class EnergizedPowerModClient implements ClientModInitializer {
         public <M extends AbstractContainerMenu, U extends Screen & MenuAccess<M>> void register(
                 final MenuType<? extends M> menuType, final MenuScreens.ScreenConstructor<M, U> screenConstructor
         ) {
-            MenuScreens.register(menuType, screenConstructor);
+            MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>)BuiltInClientRegistries.MENU_SCREEN, menuType, screenConstructor);
         }
     }
 }

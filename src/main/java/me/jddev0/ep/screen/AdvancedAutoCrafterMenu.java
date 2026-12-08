@@ -88,7 +88,7 @@ public class AdvancedAutoCrafterMenu extends ConfigurableIOUpgradableEnergyStora
         ItemCapabilityMenuHelper.getEnergizedPowerItemStackHandlerCapability(this.level, this.blockEntity).ifPresent(itemHandler -> {
             for(int i = 0;i < 3;i++)
                 for(int j = 0;j < 9;j++)
-                    addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 9 * i + j, 8 + 18 * j, 75 + 18 * i));
+                    addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, 9 * i + j, 8 + 18 * j, 75 + 18 * i, Slot.Section.CONTAINER));
         });
 
         for(int ri = 0;ri < 3;ri++) {
@@ -96,7 +96,7 @@ public class AdvancedAutoCrafterMenu extends ConfigurableIOUpgradableEnergyStora
 
             for(int i = 0;i < 3;i++) {
                 for(int j = 0;j < 3;j++) {
-                    addSlot(new PatternSlot(patternSlots[recipeIndex], j + i * 3, 30 + j * 18, 17 + i * 18, () -> true) {
+                    addSlot(new PatternSlot(patternSlots[recipeIndex], j + i * 3, 30 + j * 18, 17 + i * 18, Slot.Section.INPUT, () -> true) {
                         @Override
                         public boolean isActive() {
                             return super.isActive() && !isInUpgradeModuleView() && getRecipeIndex() == recipeIndex;
@@ -105,7 +105,7 @@ public class AdvancedAutoCrafterMenu extends ConfigurableIOUpgradableEnergyStora
                 }
             }
 
-            addSlot(new PatternResultSlot(patternResultSlots[recipeIndex], 0, 124, 35, () -> true) {
+            addSlot(new PatternResultSlot(patternResultSlots[recipeIndex], 0, 124, 35, Slot.Section.RESULT, () -> true) {
                 @Override
                 public boolean isActive() {
                     return super.isActive() && !isInUpgradeModuleView() && getRecipeIndex() == recipeIndex;

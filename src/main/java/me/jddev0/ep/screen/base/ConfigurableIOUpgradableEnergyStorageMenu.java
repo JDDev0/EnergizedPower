@@ -122,7 +122,7 @@ public abstract class ConfigurableIOUpgradableEnergyStorageMenu<T extends Energy
         //Player Inventory
         for(int i = 0;i < 3;i++)
             for(int j = 0;j < 9;j++)
-                addSlot(new Slot(playerInventory, j + i * 9 + 9, x + j * 18, y + i * 18) {
+                addSlot(new Slot(playerInventory, j + i * 9 + 9, x + j * 18, y + i * 18, Slot.Section.INVENTORY) {
                     @Override
                     public boolean isActive() {
                         return super.isActive() && !isInIOConfigurationView();
@@ -131,7 +131,7 @@ public abstract class ConfigurableIOUpgradableEnergyStorageMenu<T extends Energy
 
         //Player Hotbar
         for(int i = 0;i < 9;i++)
-            addSlot(new Slot(playerInventory, i, x + i * 18, y + 58) {
+            addSlot(new Slot(playerInventory, i, x + i * 18, y + 58, Slot.Section.HOTBAR) {
                 @Override
                 public boolean isActive() {
                     return super.isActive() && !isInIOConfigurationView();

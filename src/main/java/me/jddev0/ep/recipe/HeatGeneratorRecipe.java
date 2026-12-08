@@ -22,20 +22,21 @@ import java.util.List;
 
 public class HeatGeneratorRecipe implements EnergizedPowerBaseRecipe<RecipeInput> {
     private final FluidIngredient input;
-        private final long energyProduction;
+    private final boolean sourceFluid;
+    private final long energyProduction;
 
-    @Deprecated(forRemoval = true)
-    public HeatGeneratorRecipe(Fluid[] input, long energyProduction) {
-        this(FluidIngredient.of(input), energyProduction);
-    }
-
-    public HeatGeneratorRecipe(FluidIngredient input, long energyProduction) {
+    public HeatGeneratorRecipe(FluidIngredient input, boolean sourceFluid, long energyProduction) {
         this.input = input;
+        this.sourceFluid = sourceFluid;
         this.energyProduction = energyProduction;
     }
 
     public FluidIngredient getInput() {
         return input;
+    }
+
+    public boolean isSourceFluid() {
+        return sourceFluid;
     }
 
     public long getEnergyProduction() {
@@ -105,10 +106,12 @@ public class HeatGeneratorRecipe implements EnergizedPowerBaseRecipe<RecipeInput
         private static final MapCodec<HeatGeneratorRecipe> CODEC = RecordCodecBuilder.mapCodec((instance) -> {
             return instance.group(FluidIngredient.CODEC.fieldOf("ingredient").forGetter((recipe) -> {
                 return recipe.input;
+            }), Codec.BOOL.fieldOf("sourceFluid").forGetter((recipe) -> {
+                return recipe.sourceFluid;
             }), Codec.LONG.fieldOf("energy").forGetter((recipe) -> {
                 return recipe.energyProduction;
-            })).apply(instance, (input, energy) -> {
-                return new HeatGeneratorRecipe(input, energy);
+            })).apply(instance, (input, sourceFluid, energy) -> {
+                return new HeatGeneratorRecipe(input, sourceFluid, energy);
             });
         });
 
@@ -120,13 +123,15 @@ public class HeatGeneratorRecipe implements EnergizedPowerBaseRecipe<RecipeInput
 
         private static HeatGeneratorRecipe read(RegistryFriendlyByteBuf buffer) {
             FluidIngredient input = FluidIngredient.STREAM_CODEC.decode(buffer);
+            boolean sourceFluid = buffer.readBoolean();
             long energyProduction = buffer.readLong();
 
-            return new HeatGeneratorRecipe(input, energyProduction);
+            return new HeatGeneratorRecipe(input, sourceFluid, energyProduction);
         }
 
         private static void write(RegistryFriendlyByteBuf buffer, HeatGeneratorRecipe recipe) {
             FluidIngredient.STREAM_CODEC.encode(buffer, recipe.input);
+            buffer.writeBoolean(recipe.sourceFluid);
             buffer.writeLong(recipe.energyProduction);
         }
     }

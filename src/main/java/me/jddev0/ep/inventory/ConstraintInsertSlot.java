@@ -5,8 +5,8 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 public class ConstraintInsertSlot extends Slot {
-    public ConstraintInsertSlot(Container inventory, int index, int x, int y) {
-        super(inventory, index, x, y);
+    public ConstraintInsertSlot(Container inventory, int index, int x, int y, Section section) {
+        super(inventory, index, x, y, section);
     }
 
     @Override
