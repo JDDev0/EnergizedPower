@@ -98,7 +98,7 @@ public class ConfigurableTransformerBlock extends BaseEntityBlock implements Sim
                 ((TransformerBlockEntity)blockEntity).getTransformerType() != TransformerType.CONFIGURABLE)
             throw new IllegalStateException("Container is invalid");
 
-        player.openMenu((TransformerBlockEntity)blockEntity, blockPos);
+        player.openMenu((TransformerBlockEntity)blockEntity);
 
         return InteractionResult.SUCCESS;
     }

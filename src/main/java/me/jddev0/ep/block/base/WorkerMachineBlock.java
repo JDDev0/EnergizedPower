@@ -96,7 +96,7 @@ public abstract class WorkerMachineBlock<E extends BlockEntity & MenuProvider & 
             throw new IllegalStateException("Invalid BlockEntity (expected type: " + typeParam.getName() + " Type: " +
                     (blockEntity == null?null:blockEntity.getClass().getName()) + ")");
 
-        player.openMenu(menuProvider, blockPos);
+        player.openMenu(menuProvider);
 
         return InteractionResult.SUCCESS;
     }

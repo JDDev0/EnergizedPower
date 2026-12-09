@@ -45,7 +45,7 @@ public class CreativeFluidTankBlock extends BaseEntityBlock {
         if(!(blockEntity instanceof CreativeFluidTankBlockEntity))
             throw new IllegalStateException("Container is invalid");
 
-        player.openMenu((CreativeFluidTankBlockEntity)blockEntity, blockPos);
+        player.openMenu((CreativeFluidTankBlockEntity)blockEntity);
 
         return InteractionResult.SUCCESS;
     }

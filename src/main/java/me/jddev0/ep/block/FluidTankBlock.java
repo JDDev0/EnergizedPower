@@ -78,7 +78,7 @@ public class FluidTankBlock extends BaseEntityBlock {
         if(!(blockEntity instanceof FluidTankBlockEntity) || ((FluidTankBlockEntity)blockEntity).getTier() != tier)
             throw new IllegalStateException("Container is invalid");
 
-        player.openMenu((FluidTankBlockEntity)blockEntity, blockPos);
+        player.openMenu((FluidTankBlockEntity)blockEntity);
 
         return InteractionResult.SUCCESS;
     }

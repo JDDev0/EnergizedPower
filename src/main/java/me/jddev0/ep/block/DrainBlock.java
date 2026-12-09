@@ -55,7 +55,7 @@ public class DrainBlock extends BaseEntityBlock {
         if(!(blockEntity instanceof DrainBlockEntity))
             throw new IllegalStateException("Container is invalid");
 
-        player.openMenu((DrainBlockEntity)blockEntity, blockPos);
+        player.openMenu((DrainBlockEntity)blockEntity);
 
         return InteractionResult.SUCCESS;
     }

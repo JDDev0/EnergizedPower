@@ -77,7 +77,7 @@ public class TransformerBlock extends BaseEntityBlock {
                 ((TransformerBlockEntity)blockEntity).getTransformerType() != type)
             throw new IllegalStateException("Container is invalid");
 
-        player.openMenu((TransformerBlockEntity)blockEntity, blockPos);
+        player.openMenu((TransformerBlockEntity)blockEntity);
 
         return InteractionResult.SUCCESS;
     }

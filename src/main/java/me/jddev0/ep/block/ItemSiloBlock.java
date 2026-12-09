@@ -77,7 +77,7 @@ public class ItemSiloBlock extends BaseEntityBlock {
         if(!(blockEntity instanceof ItemSiloBlockEntity) || ((ItemSiloBlockEntity)blockEntity).getTier() != tier)
             throw new IllegalStateException("Container is invalid");
 
-        player.openMenu((ItemSiloBlockEntity)blockEntity, blockPos);
+        player.openMenu((ItemSiloBlockEntity)blockEntity);
 
         return InteractionResult.SUCCESS;
     }

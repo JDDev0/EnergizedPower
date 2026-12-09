@@ -46,7 +46,7 @@ public class TimeControllerBlock extends BaseEntityBlock {
         if(!(blockEntity instanceof TimeControllerBlockEntity))
             throw new IllegalStateException("Container is invalid");
 
-        player.openMenu((TimeControllerBlockEntity)blockEntity, blockPos);
+        player.openMenu((TimeControllerBlockEntity)blockEntity);
 
         return InteractionResult.SUCCESS;
     }

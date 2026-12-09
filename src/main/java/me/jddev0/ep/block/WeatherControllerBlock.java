@@ -56,7 +56,7 @@ public class WeatherControllerBlock extends BaseEntityBlock {
         if(!(blockEntity instanceof WeatherControllerBlockEntity))
             throw new IllegalStateException("Container is invalid");
 
-        player.openMenu((WeatherControllerBlockEntity)blockEntity, blockPos);
+        player.openMenu((WeatherControllerBlockEntity)blockEntity);
 
         return InteractionResult.SUCCESS;
     }

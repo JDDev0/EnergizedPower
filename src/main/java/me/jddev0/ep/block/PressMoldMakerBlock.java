@@ -59,7 +59,7 @@ public class PressMoldMakerBlock extends BaseEntityBlock {
         if(!(blockEntity instanceof PressMoldMakerBlockEntity))
             throw new IllegalStateException("Container is invalid");
 
-        player.openMenu((PressMoldMakerBlockEntity)blockEntity, blockPos);
+        player.openMenu((PressMoldMakerBlockEntity)blockEntity);
 
         return InteractionResult.SUCCESS;
     }

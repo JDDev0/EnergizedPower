@@ -45,7 +45,7 @@ public class CreativeItemSiloBlock extends BaseEntityBlock {
         if(!(blockEntity instanceof CreativeItemSiloBlockEntity))
             throw new IllegalStateException("Container is invalid");
 
-        player.openMenu((CreativeItemSiloBlockEntity)blockEntity, blockPos);
+        player.openMenu((CreativeItemSiloBlockEntity)blockEntity);
 
         return InteractionResult.SUCCESS;
     }

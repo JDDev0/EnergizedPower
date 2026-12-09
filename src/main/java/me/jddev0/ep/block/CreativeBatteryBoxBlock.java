@@ -50,7 +50,7 @@ public class CreativeBatteryBoxBlock extends BaseEntityBlock {
         if(!(blockEntity instanceof CreativeBatteryBoxBlockEntity))
             throw new IllegalStateException("Container is invalid");
 
-        player.openMenu((CreativeBatteryBoxBlockEntity)blockEntity, blockPos);
+        player.openMenu((CreativeBatteryBoxBlockEntity)blockEntity);
 
         return InteractionResult.SUCCESS;
     }

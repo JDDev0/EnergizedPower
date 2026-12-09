@@ -76,7 +76,7 @@ public class LightningGeneratorBlock extends BaseEntityBlock {
         if(!(blockEntity instanceof LightningGeneratorBlockEntity))
             throw new IllegalStateException("Container is invalid");
 
-        player.openMenu((LightningGeneratorBlockEntity)blockEntity, blockPos);
+        player.openMenu((LightningGeneratorBlockEntity)blockEntity);
 
         return InteractionResult.SUCCESS;
     }

@@ -78,7 +78,7 @@ public class TeleporterBlock extends BaseEntityBlock {
         if(!(blockEntity instanceof TeleporterBlockEntity))
             throw new IllegalStateException("Container is invalid");
 
-        player.openMenu((TeleporterBlockEntity)blockEntity, blockPos);
+        player.openMenu((TeleporterBlockEntity)blockEntity);
 
         return InteractionResult.SUCCESS;
     }

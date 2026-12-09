@@ -77,7 +77,7 @@ public class XPStorageBlock extends BaseEntityBlock {
         if(!(blockEntity instanceof XPStorageBlockEntity) || ((XPStorageBlockEntity)blockEntity).getTier() != tier)
             throw new IllegalStateException("Container is invalid");
 
-        player.openMenu((XPStorageBlockEntity)blockEntity, blockPos);
+        player.openMenu((XPStorageBlockEntity)blockEntity);
 
         return InteractionResult.SUCCESS;
     }

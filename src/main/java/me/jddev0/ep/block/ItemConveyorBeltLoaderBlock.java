@@ -80,7 +80,7 @@ public class ItemConveyorBeltLoaderBlock extends BaseEntityBlock {
         if(!(blockEntity instanceof ItemConveyorBeltLoaderBlockEntity))
             throw new IllegalStateException("Container is invalid");
 
-        player.openMenu((ItemConveyorBeltLoaderBlockEntity)blockEntity, blockPos);
+        player.openMenu((ItemConveyorBeltLoaderBlockEntity)blockEntity);
 
         return InteractionResult.SUCCESS;
     }

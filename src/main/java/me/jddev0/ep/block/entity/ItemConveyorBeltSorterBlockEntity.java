@@ -14,6 +14,7 @@ import me.jddev0.ep.screen.ItemConveyorBeltSorterMenu;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.MenuProvider;
@@ -106,6 +107,11 @@ public class ItemConveyorBeltSorterBlockEntity extends BlockEntity implements Me
     @Override
     public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
         return new ItemConveyorBeltSorterMenu(id, inventory, this, patternSlots, data);
+    }
+
+    @Override
+    public void writeClientSideData(AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer) {
+        buffer.writeBlockPos(worldPosition);
     }
 
     @Override
