@@ -92,13 +92,13 @@ dependencies {
 
 	// REI integration (TODO UPDATE TO 26.4.x)
 	compileOnlyApi "me.shedaniel.cloth:basic-math:0.6.1"
-	compileOnlyApi "dev.architectury:architectury-fabric:22.0.5"
+	compileOnlyApi "dev.architectury:architectury-fabric:23.0.1"
 	compileOnlyApi "me.shedaniel:RoughlyEnoughItems-api-fabric:26.3.824"
 	compileOnlyApi "me.shedaniel:RoughlyEnoughItems-default-plugin-fabric:26.3.824"
 
-    //JEI integration (TODO UPDATE TO 26.4.x)
-	compileOnly "mezz.jei:jei-26.3-common-api:31.17.0.109"
-	compileOnly "mezz.jei:jei-26.3-fabric-api:31.17.0.109"
+    //JEI integration
+	compileOnly "mezz.jei:jei-26.4-common-api:32.2.0.2"
+	compileOnly "mezz.jei:jei-26.4-fabric-api:32.2.0.2"
 
 	// RRV integration
 	compileOnly "cc.cassian.rrv:reliable-recipe-viewer-fabric:9.0.2+26.4-rc-2"
