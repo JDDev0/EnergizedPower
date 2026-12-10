@@ -7,7 +7,7 @@ import me.jddev0.ep.client.item.property.bool.WorkingProperty;
 import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperty;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.registries.DeferredClientRegister;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -17,7 +17,7 @@ public final class EPConditionalItemModelProperties {
     private EPConditionalItemModelProperties() {}
 
     public static final DeferredRegister<MapCodec<? extends ConditionalItemModelProperty>> CONDITIONAL_ITEM_MODEL_PROPERTIES =
-            DeferredClientRegister.create(ClientRegistries.CONDITIONAL_ITEM_MODEL_PROPERTY_TYPE, EPAPI.MOD_ID);
+            DependentDeferredRegister.create(ClientRegistries.CONDITIONAL_ITEM_MODEL_PROPERTY_TYPE, EPAPI.MOD_ID);
 
     private static DeferredHolder<MapCodec<? extends ConditionalItemModelProperty>,
             MapCodec<? extends ConditionalItemModelProperty>> registerConditionalItemModelProperty(String name, MapCodec<? extends ConditionalItemModelProperty> codec) {

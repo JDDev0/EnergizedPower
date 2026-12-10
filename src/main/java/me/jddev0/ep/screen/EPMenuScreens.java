@@ -7,7 +7,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.MenuAccess;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.registries.DeferredClientRegister;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -16,7 +16,7 @@ import java.util.function.Supplier;
 public final class EPMenuScreens {
     private EPMenuScreens() {}
 
-    public static final DeferredRegister<MenuScreens.ScreenConstructor<?,?>> SCREENS = DeferredClientRegister.create(ClientRegistries.MENU_SCREEN, EPAPI.MOD_ID);
+    public static final DeferredRegister<MenuScreens.ScreenConstructor<?,?>> SCREENS = DependentDeferredRegister.create(ClientRegistries.MENU_SCREEN, EPAPI.MOD_ID);
 
     private static <T extends AbstractContainerMenu, U extends Screen & MenuAccess<T>> DeferredHolder<MenuScreens.ScreenConstructor<?, ?>,
             MenuScreens.ScreenConstructor<T, U>> registerMenuScreen(String name, MenuScreens.ScreenConstructor<T, U> factory) {

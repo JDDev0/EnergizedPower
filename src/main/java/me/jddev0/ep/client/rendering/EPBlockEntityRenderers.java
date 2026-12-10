@@ -8,7 +8,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.registries.DeferredClientRegister;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -18,7 +18,7 @@ public final class EPBlockEntityRenderers {
     private EPBlockEntityRenderers() {}
 
     public static final DeferredRegister<BlockEntityRendererProvider<?, ?>> BLOCK_ENTITY_RENDERERS =
-            DeferredClientRegister.create(ClientRegistries.BLOCK_ENTITY_RENDERER, EPAPI.MOD_ID);
+            DependentDeferredRegister.create(ClientRegistries.BLOCK_ENTITY_RENDERER, EPAPI.MOD_ID);
 
     private static <T extends BlockEntity, S extends BlockEntityRenderState> DeferredHolder<BlockEntityRendererProvider<?, ?>,
             BlockEntityRendererProvider<T, S>> registerBlockEntityRenderer(String name, BlockEntityRendererProvider<T, S> renderer) {

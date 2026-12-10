@@ -9,7 +9,7 @@ import net.minecraft.client.renderer.entity.MinecartRenderer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.registries.DeferredClientRegister;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -19,7 +19,7 @@ public final class EPEntityRenderers {
     private EPEntityRenderers() {}
 
     public static final DeferredRegister<EntityRendererProvider<?>> ENTITY_RENDERERS =
-            DeferredClientRegister.create(ClientRegistries.ENTITY_RENDERER, EPAPI.MOD_ID);
+            DependentDeferredRegister.create(ClientRegistries.ENTITY_RENDERER, EPAPI.MOD_ID);
 
     private static <T extends Entity> DeferredHolder<EntityRendererProvider<?>,
             EntityRendererProvider<T>> registerEntityRenderer(String name, EntityRendererProvider<T> renderer) {
