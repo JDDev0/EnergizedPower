@@ -1,7 +1,6 @@
 package me.jddev0.ep.entity;
 
 import me.jddev0.ep.api.EPAPI;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
@@ -15,7 +14,7 @@ public final class EPEntityTypes {
     private EPEntityTypes() {}
 
     public static final DeferredRegister<EntityType<?>> ENTITY_TYPES =
-            DeferredRegister.create(BuiltInRegistries.ENTITY_TYPE, EPAPI.MOD_ID);
+            DeferredRegister.create(Registries.ENTITY_TYPE, EPAPI.MOD_ID);
 
     public static final Supplier<EntityType<MinecartBatteryBox>> BATTERY_BOX_MINECART =
             ENTITY_TYPES.register("battery_box_minecart",

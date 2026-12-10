@@ -4,7 +4,6 @@ import me.jddev0.ep.api.EPAPI;
 import me.jddev0.ep.block.EPBlocks;
 import me.jddev0.ep.item.EPItems;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
@@ -30,7 +29,7 @@ public final class EPFluids {
 
     private static final ResourceKey<Item> DIRTY_WATER_BUCKET_ITEM_ID = ResourceKey.create(Registries.ITEM, EPAPI.id("dirty_water_bucket"));
 
-    public static final DeferredRegister<Fluid> FLUIDS = DeferredRegister.create(BuiltInRegistries.FLUID, EPAPI.MOD_ID);
+    public static final DeferredRegister<Fluid> FLUIDS = DeferredRegister.create(Registries.FLUID, EPAPI.MOD_ID);
 
     public static final DeferredHolder<Fluid, FlowingFluid> DIRTY_WATER = FLUIDS.register("dirty_water",
             () -> new DirtyWaterFluid(Fluid.Properties.of().

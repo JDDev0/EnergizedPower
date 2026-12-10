@@ -3,7 +3,6 @@ package me.jddev0.ep.villager;
 import com.google.common.collect.ImmutableSet;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import me.jddev0.ep.api.EPAPI;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
@@ -17,7 +16,7 @@ import java.util.function.Supplier;
 public class EPVillagerProfessions {
     private EPVillagerProfessions() {}
 
-    public static final DeferredRegister<VillagerProfession> VILLAGER_PROFESSIONS = DeferredRegister.create(BuiltInRegistries.VILLAGER_PROFESSION, EPAPI.MOD_ID);
+    public static final DeferredRegister<VillagerProfession> VILLAGER_PROFESSIONS = DeferredRegister.create(Registries.VILLAGER_PROFESSION, EPAPI.MOD_ID);
     
     public static final ResourceKey<VillagerProfession> ELECTRICIAN_PROFESSION_KEY = registerKey("electrician");
 

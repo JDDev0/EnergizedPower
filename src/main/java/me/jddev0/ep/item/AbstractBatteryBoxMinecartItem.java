@@ -58,7 +58,7 @@ public abstract class AbstractBatteryBoxMinecartItem<T extends AbstractMinecartB
         ItemStack itemStack = useOnContext.getItemInHand();
         if(!level.isClientSide()) {
             RailShape railShape = blockState.getBlock() instanceof BaseRailBlock?
-                    ((BaseRailBlock)blockState.getBlock()).getRailDirection(blockState, level, blockPos, null):
+                    ((BaseRailBlock)blockState.getBlock()).getRailShape(blockState, level, blockPos, null):
                     RailShape.NORTH_SOUTH;
             double yOffset = railShape.isSlope()?.5:0.;
 
