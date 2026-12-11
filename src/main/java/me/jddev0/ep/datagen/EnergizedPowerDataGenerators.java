@@ -14,7 +14,6 @@ import me.jddev0.ep.villager.EPTradeSets;
 import me.jddev0.ep.villager.EPVillagerTrades;
 import me.jddev0.ep.world.*;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.DataGenerator;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -27,40 +26,40 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 public class EnergizedPowerDataGenerators {
     @SubscribeEvent
     public static void gatherData(GatherDataEvent.Client event) {
-        DataGenerator.PackGenerator generator = event.getGenerator().getPackGenerator(true, "");
+        //Dummy rename to better match Fabric
+        GatherDataEvent.Client pack = event;
 
-        generator.addProvider(ModModelProvider::new);
-        event.addProvider(ModBookPageContentProvider::new);
+        pack.addProvider(ModModelProvider::new);
+        pack.addProvider(ModBookPageContentProvider::new);
 
-        //Languages with separate localization
-        generator.addProvider(output -> new ModLanguageProvider(output, "de_de"));
-        generator.addProvider(output -> new ModLanguageProvider(output, "en_us"));
-        generator.addProvider(output -> new ModLanguageProvider(output, "es_es"));
-        generator.addProvider(output -> new ModLanguageProvider(output, "es_mx"));
-        generator.addProvider(output -> new ModLanguageProvider(output, "it_it"));
-        generator.addProvider(output -> new ModLanguageProvider(output, "ja_jp"));
-        generator.addProvider(output -> new ModLanguageProvider(output, "pt_br"));
-        generator.addProvider(output -> new ModLanguageProvider(output, "ru_ru"));
-        generator.addProvider(output -> new ModLanguageProvider(output, "tr_tr"));
-        generator.addProvider(output -> new ModLanguageProvider(output, "zh_cn"));
+        pack.addProvider(ModLanguageProvider.create("de_de"));
+        pack.addProvider(ModLanguageProvider.create("en_us"));
+        pack.addProvider(ModLanguageProvider.create("es_es"));
+        pack.addProvider(ModLanguageProvider.create("es_mx"));
+        pack.addProvider(ModLanguageProvider.create("it_it"));
+        pack.addProvider(ModLanguageProvider.create("ja_jp"));
+        pack.addProvider(ModLanguageProvider.create("pt_br"));
+        pack.addProvider(ModLanguageProvider.create("ru_ru"));
+        pack.addProvider(ModLanguageProvider.create("tr_tr"));
+        pack.addProvider(ModLanguageProvider.create("zh_cn"));
 
         //Languages with copied translations
-        generator.addProvider(output -> new ModLanguageProvider(output, "de_at", "lang/de_de.json"));
-        generator.addProvider(output -> new ModLanguageProvider(output, "de_ch", "lang/de_de.json"));
-        generator.addProvider(output -> new ModLanguageProvider(output, "es_ar", "lang/es_mx.json"));
-        generator.addProvider(output -> new ModLanguageProvider(output, "es_cl", "lang/es_mx.json"));
-        generator.addProvider(output -> new ModLanguageProvider(output, "es_ec", "lang/es_mx.json"));
-        generator.addProvider(output -> new ModLanguageProvider(output, "es_uy", "lang/es_mx.json"));
-        generator.addProvider(output -> new ModLanguageProvider(output, "es_ve", "lang/es_mx.json"));
+        pack.addProvider(ModLanguageProvider.create("de_at", "lang/de_de.json"));
+        pack.addProvider(ModLanguageProvider.create("de_ch", "lang/de_de.json"));
+        pack.addProvider(ModLanguageProvider.create("es_ar", "lang/es_mx.json"));
+        pack.addProvider(ModLanguageProvider.create("es_cl", "lang/es_mx.json"));
+        pack.addProvider(ModLanguageProvider.create("es_ec", "lang/es_mx.json"));
+        pack.addProvider(ModLanguageProvider.create("es_uy", "lang/es_mx.json"));
+        pack.addProvider(ModLanguageProvider.create("es_ve", "lang/es_mx.json"));
 
-        event.addProvider(ModBlockTagProvider::new);
-        event.addProvider(ModItemTagProvider::new);
-        event.addProvider(ModFluidTagProvider::new);
-        event.addProvider(ModPoiTypeTagProvider::new);
-        event.addProvider(ModBiomeTagProvider::new);
-        event.addProvider(ModPaintingVariantTagProvider::new);
-        event.addProvider(ModVillagerTradeTagProvider::new);
-        event.addProvider(ModSoilTypeTagProvider::new);
+        pack.addProvider(ModBlockTagProvider::new);
+        pack.addProvider(ModItemTagProvider::new);
+        pack.addProvider(ModFluidTagProvider::new);
+        pack.addProvider(ModPoiTypeTagProvider::new);
+        pack.addProvider(ModBiomeTagProvider::new);
+        pack.addProvider(ModPaintingVariantTagProvider::new);
+        pack.addProvider(ModVillagerTradeTagProvider::new);
+        pack.addProvider(ModSoilTypeTagProvider::new);
     }
 
     @SubscribeEvent

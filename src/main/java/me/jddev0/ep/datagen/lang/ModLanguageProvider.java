@@ -3,12 +3,21 @@ package me.jddev0.ep.datagen.lang;
 import me.jddev0.ep.api.EPAPI;
 import me.jddev0.ep.datagen.generators.ExtensionLanguageProvider;
 import me.jddev0.ep.util.NumberUtils;
+import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
 
 import java.util.HashMap;
 import java.util.Map;
 
 public class ModLanguageProvider extends ExtensionLanguageProvider {
+    public static DataProvider.Factory<ModLanguageProvider> create(String locale) {
+        return output -> new ModLanguageProvider(output, locale);
+    }
+
+    public static DataProvider.Factory<ModLanguageProvider> create(String locale, String sourceLangFilePath) {
+        return output -> new ModLanguageProvider(output, locale, sourceLangFilePath);
+    }
+
     public ModLanguageProvider(PackOutput output, String locale, String sourceLangFilePath) {
         super(output, EPAPI.MOD_ID, locale, sourceLangFilePath);
     }
