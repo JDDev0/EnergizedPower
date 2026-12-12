@@ -152,24 +152,24 @@ dependencies {
 
     // REI integration (TODO UPDATE TO 26.4.x)
     compileOnlyApi "me.shedaniel.cloth:basic-math:0.6.1"
-    compileOnlyApi "dev.architectury:architectury-neoforge:23.0.1"
+    compileOnlyApi "dev.architectury:architectury-neoforge:23.1.2"
     compileOnlyApi "me.shedaniel:RoughlyEnoughItems-api-neoforge:26.3.824"
     compileOnlyApi "me.shedaniel:RoughlyEnoughItems-default-plugin-neoforge:26.3.824"
     compileOnly "me.shedaniel:REIPluginCompatibilities-forge-annotations:12.+"
 
     // JEI integration
-    compileOnly "mezz.jei:jei-26.4-common-api:32.2.0.2"
-    compileOnly "mezz.jei:jei-26.4-neoforge-api:32.2.0.2"
+    compileOnly "mezz.jei:jei-26.4-common-api:32.3.0.7"
+    compileOnly "mezz.jei:jei-26.4-neoforge-api:32.3.0.7"
 
     // RRV integration
-    compileOnly "cc.cassian.rrv:reliable-recipe-viewer-neoforge:9.0.2+26.4-rc-2"
+    compileOnly "cc.cassian.rrv:reliable-recipe-viewer-neoforge:9.0.4+26.4"
 
     // EMI integration
     //TODO re-enable
     //compileOnly "dev.emi:emi-neoforge:1.1.15+1.21.1:api"
 
-    // Curios Continuation integration (TODO UPDATE TO 26.4.x)
-    compileOnly "top.theillusivec4.curios:curios-neoforge:17.0.0-beta+26.3"
+    // Curios Continuation integration
+    compileOnly "top.theillusivec4.curios:curios-neoforge:18.0.0-beta+26.4"
 
     // CCTweaked integration (TODO UPDATE TO 26.4.x)
     compileOnly "cc.tweaked:cc-tweaked-26.3-core-api:1.120.2"
