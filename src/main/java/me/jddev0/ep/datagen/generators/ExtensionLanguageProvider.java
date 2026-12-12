@@ -19,10 +19,10 @@ public abstract class ExtensionLanguageProvider extends LanguageProvider {
     private final String locale;
     private final String sourceLangFilePath;
 
-    public ExtensionLanguageProvider(PackOutput output, String modid, String locale, String sourceLangFilePath) {
-        super(output, modid, locale);
+    public ExtensionLanguageProvider(PackOutput output, String locale, String sourceLangFilePath) {
+        super(output, locale);
 
-        this.modid = modid;
+        this.modid = output.getModIdOrThrow();
         this.locale = locale;
         this.sourceLangFilePath = sourceLangFilePath;
     }

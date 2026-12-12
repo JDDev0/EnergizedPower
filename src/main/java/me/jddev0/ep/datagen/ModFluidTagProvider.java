@@ -1,6 +1,5 @@
 package me.jddev0.ep.datagen;
 
-import me.jddev0.ep.api.EPAPI;
 import me.jddev0.ep.fluid.EPFluids;
 import me.jddev0.ep.registry.tags.CommonFluidTags;
 import net.minecraft.core.HolderLookup;
@@ -19,7 +18,7 @@ import java.util.function.Supplier;
 
 public class ModFluidTagProvider extends FluidTagsProvider {
     public ModFluidTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, lookupProvider, EPAPI.MOD_ID);
+        super(output, lookupProvider);
     }
 
     @Override

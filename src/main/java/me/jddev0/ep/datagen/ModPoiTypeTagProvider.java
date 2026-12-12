@@ -1,6 +1,5 @@
 package me.jddev0.ep.datagen;
 
-import me.jddev0.ep.api.EPAPI;
 import me.jddev0.ep.villager.EPPoiTypes;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -12,7 +11,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class ModPoiTypeTagProvider extends PoiTypeTagsProvider {
     public ModPoiTypeTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, lookupProvider, EPAPI.MOD_ID);
+        super(output, lookupProvider);
     }
 
     @Override

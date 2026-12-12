@@ -1,6 +1,5 @@
 package me.jddev0.ep.datagen;
 
-import me.jddev0.ep.api.EPAPI;
 import me.jddev0.ep.villager.EPVillagerTradeTags;
 import me.jddev0.ep.villager.EPVillagerTrades;
 import net.minecraft.core.HolderLookup;
@@ -13,7 +12,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class ModVillagerTradeTagProvider extends TagsProvider<VillagerTrade> {
     public ModVillagerTradeTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, Registries.VILLAGER_TRADE, lookupProvider, EPAPI.MOD_ID);
+        super(output, Registries.VILLAGER_TRADE, lookupProvider);
     }
 
     @Override

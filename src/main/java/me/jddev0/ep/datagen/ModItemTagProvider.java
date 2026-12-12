@@ -1,6 +1,5 @@
 package me.jddev0.ep.datagen;
 
-import me.jddev0.ep.api.EPAPI;
 import me.jddev0.ep.block.EPBlocks;
 import me.jddev0.ep.item.EPItems;
 import me.jddev0.ep.registry.tags.CommonItemTags;
@@ -22,7 +21,7 @@ import java.util.function.Supplier;
 
 public class ModItemTagProvider extends ItemTagsProvider {
     public ModItemTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, lookupProvider, EPAPI.MOD_ID);
+        super(output, lookupProvider);
     }
 
     @Override

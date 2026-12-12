@@ -1,6 +1,5 @@
 package me.jddev0.ep.datagen.lang;
 
-import me.jddev0.ep.api.EPAPI;
 import me.jddev0.ep.datagen.generators.ExtensionLanguageProvider;
 import me.jddev0.ep.util.NumberUtils;
 import net.minecraft.data.DataProvider;
@@ -19,11 +18,11 @@ public class ModLanguageProvider extends ExtensionLanguageProvider {
     }
 
     public ModLanguageProvider(PackOutput output, String locale, String sourceLangFilePath) {
-        super(output, EPAPI.MOD_ID, locale, sourceLangFilePath);
+        super(output, locale, sourceLangFilePath);
     }
 
     public ModLanguageProvider(PackOutput output, String locale) {
-        super(output, EPAPI.MOD_ID, locale, "lang/" + locale + ".json");
+        super(output, locale, "lang/" + locale + ".json");
     }
 
     @Override

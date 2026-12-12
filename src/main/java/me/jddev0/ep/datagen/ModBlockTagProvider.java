@@ -1,6 +1,5 @@
 package me.jddev0.ep.datagen;
 
-import me.jddev0.ep.api.EPAPI;
 import me.jddev0.ep.block.EPBlocks;
 import me.jddev0.ep.registry.tags.CommonBlockTags;
 import net.minecraft.core.HolderLookup;
@@ -18,7 +17,7 @@ import java.util.function.Supplier;
 
 public class ModBlockTagProvider extends BlockTagsProvider {
     public ModBlockTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, lookupProvider, EPAPI.MOD_ID);
+        super(output, lookupProvider);
     }
 
     @Override
