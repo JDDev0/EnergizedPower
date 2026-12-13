@@ -11,6 +11,11 @@ version = mod_version
 group = mod_group_id
 
 repositories {
+    maven { url "https://maven.jddev0.com/releases" }
+    if(project.mod_version.contains("dev")) {
+        maven { url "https://maven.jddev0.com/snapshots" }
+    }
+
     maven { url "https://maven.shedaniel.me" }
     maven { url "https://modmaven.dev" }
     maven { url "https://maven.terraformersmc.com/" }
