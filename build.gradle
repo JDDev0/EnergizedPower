@@ -151,10 +151,10 @@ dependencies {
     implementation "net.neoforged:neoforge:${neo_version}"
 
     // REI integration
-    compileOnlyApi "me.shedaniel.cloth:basic-math:0.6.1"
-    compileOnlyApi "dev.architectury:architectury-neoforge:20.0.6"
-    compileOnlyApi "me.shedaniel:RoughlyEnoughItems-api-neoforge:26.1.818"
-    compileOnlyApi "me.shedaniel:RoughlyEnoughItems-default-plugin-neoforge:26.1.818"
+    compileOnly "me.shedaniel.cloth:basic-math:0.6.1"
+    compileOnly "dev.architectury:architectury-neoforge:20.0.6"
+    compileOnly "me.shedaniel:RoughlyEnoughItems-api-neoforge:26.1.818"
+    compileOnly "me.shedaniel:RoughlyEnoughItems-default-plugin-neoforge:26.1.818"
     compileOnly "me.shedaniel:REIPluginCompatibilities-forge-annotations:12.+"
 
     // JEI integration
