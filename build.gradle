@@ -90,10 +90,10 @@ dependencies {
 	}
 
 	// REI integration (TODO UPDATE TO 26.4.x)
-	compileOnlyApi "me.shedaniel.cloth:basic-math:0.6.1"
-	compileOnlyApi "dev.architectury:architectury-fabric:23.1.2"
-	compileOnlyApi "me.shedaniel:RoughlyEnoughItems-api-fabric:26.3.824"
-	compileOnlyApi "me.shedaniel:RoughlyEnoughItems-default-plugin-fabric:26.3.824"
+	compileOnly "me.shedaniel.cloth:basic-math:0.6.1"
+	compileOnly "dev.architectury:architectury-fabric:23.1.2"
+	compileOnly "me.shedaniel:RoughlyEnoughItems-api-fabric:26.3.824"
+	compileOnly "me.shedaniel:RoughlyEnoughItems-default-plugin-fabric:26.3.824"
 
     //JEI integration
 	compileOnly "mezz.jei:jei-26.4-common-api:32.3.0.7"
@@ -107,8 +107,8 @@ dependencies {
 	//compileOnly "dev.emi:emi-fabric:1.1.8+1.21:api"
 
 	// CCTweaked integration (TODO UPDATE TO 26.4.x)
-	compileOnlyApi "cc.tweaked:cc-tweaked-26.3-core-api:1.120.2"
-	compileOnlyApi "cc.tweaked:cc-tweaked-26.3-fabric-api:1.120.2"
+	compileOnly "cc.tweaked:cc-tweaked-26.3-core-api:1.120.2"
+	compileOnly "cc.tweaked:cc-tweaked-26.3-fabric-api:1.120.2"
 }
 
 processResources {
