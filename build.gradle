@@ -150,17 +150,25 @@ afterEvaluate {
 publishing {
 	publications {
 		mavenJava(MavenPublication) {
-			artifactId = project.archives_base_name
+			artifactId "energizedpower-26.3.x-fabric"
+			version project.mod_version.split("\\+")[0] + (project.mod_version.contains("dev")?"-SNAPSHOT":"")
+
 			from components.java
 		}
 	}
 
-	// See https://docs.gradle.org/current/userguide/publishing_maven.html for information on how to set up publishing.
 	repositories {
-		// Add repositories to publish to here.
-		// Notice: This block does NOT have the same function as the block in the top level.
-		// The repositories here will be used for publishing your artifact, not for
-		// retrieving dependencies.
+		maven {
+			name "jddev0"
+			url "https://maven.jddev0.com/" + (project.mod_version.contains("dev")?"snapshots":"releases")
+			credentials {
+				username = project.hasProperty("JDDEV0_MAVEN_USERNAME")?getProperty("JDDEV0_MAVEN_USERNAME"):"" as String
+				password = project.hasProperty("JDDEV0_MAVEN_TOKEN")?getProperty("JDDEV0_MAVEN_TOKEN"):"" as String
+			}
+			authentication {
+				basic(BasicAuthentication)
+			}
+		}
 	}
 }
 
