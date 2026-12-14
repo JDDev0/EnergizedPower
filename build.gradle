@@ -157,14 +157,14 @@ dependencies {
 
     // REI integration (TODO UPDATE TO 26.4.x)
     compileOnly "me.shedaniel.cloth:basic-math:0.6.1"
-    compileOnly "dev.architectury:architectury-neoforge:23.1.2"
+    compileOnly "dev.architectury:architectury-neoforge:23.2.3"
     compileOnly "me.shedaniel:RoughlyEnoughItems-api-neoforge:26.3.824"
     compileOnly "me.shedaniel:RoughlyEnoughItems-default-plugin-neoforge:26.3.824"
     compileOnly "me.shedaniel:REIPluginCompatibilities-forge-annotations:12.+"
 
     // JEI integration
-    compileOnly "mezz.jei:jei-26.4-common-api:32.3.0.7"
-    compileOnly "mezz.jei:jei-26.4-neoforge-api:32.3.0.7"
+    compileOnly "mezz.jei:jei-26.4-common-api:32.4.0.8"
+    compileOnly "mezz.jei:jei-26.4-neoforge-api:32.4.0.8"
 
     // RRV integration
     compileOnly "cc.cassian.rrv:reliable-recipe-viewer-neoforge:9.0.4+26.4"
@@ -174,7 +174,7 @@ dependencies {
     //compileOnly "dev.emi:emi-neoforge:1.1.15+1.21.1:api"
 
     // Curios Continuation integration
-    compileOnly "top.theillusivec4.curios:curios-neoforge:18.0.0-beta+26.4"
+    compileOnly "top.theillusivec4.curios:curios-neoforge:18.0.0-beta.2+26.4"
 
     // CCTweaked integration (TODO UPDATE TO 26.4.x)
     compileOnly "cc.tweaked:cc-tweaked-26.3-core-api:1.120.2"
