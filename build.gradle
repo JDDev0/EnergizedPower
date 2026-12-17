@@ -96,8 +96,8 @@ dependencies {
 	compileOnly "me.shedaniel:RoughlyEnoughItems-default-plugin-fabric:26.3.824"
 
     //JEI integration
-	compileOnly "mezz.jei:jei-26.4-common-api:32.3.0.7"
-	compileOnly "mezz.jei:jei-26.4-fabric-api:32.3.0.7"
+	compileOnly "mezz.jei:jei-26.4-common-api:32.5.0.12"
+	compileOnly "mezz.jei:jei-26.4-fabric-api:32.5.0.12"
 
 	// RRV integration
 	compileOnly "cc.cassian.rrv:reliable-recipe-viewer-fabric:9.0.4+26.4"
@@ -185,7 +185,7 @@ publishMods {
 		modrinth {
 			accessToken = getProperty('MODRINTH_TOKEN') as String
 			projectId = "6pku8gW1"
-			minecraftVersionList("26.4")
+			minecraftVersionList("26.4, 26.4.1")
 			requires("fabric-api")
 		}
 	}
@@ -194,7 +194,7 @@ publishMods {
 		curseforge {
 			accessToken = getProperty('CURSEFORGE_TOKEN') as String
 			projectId = "782147"
-			minecraftVersionList("26.4")
+			minecraftVersionList("26.4, 26.4.1")
 			requires("fabric-api")
 			client = true
 			server = true
