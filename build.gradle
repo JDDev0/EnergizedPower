@@ -163,8 +163,8 @@ dependencies {
     compileOnly "me.shedaniel:REIPluginCompatibilities-forge-annotations:12.+"
 
     // JEI integration
-    compileOnly "mezz.jei:jei-26.4-common-api:32.4.0.8"
-    compileOnly "mezz.jei:jei-26.4-neoforge-api:32.4.0.8"
+    compileOnly "mezz.jei:jei-26.4-common-api:32.5.0.12"
+    compileOnly "mezz.jei:jei-26.4-neoforge-api:32.5.0.12"
 
     // RRV integration
     compileOnly "cc.cassian.rrv:reliable-recipe-viewer-neoforge:9.0.4+26.4"
@@ -268,7 +268,7 @@ publishMods {
         modrinth {
             accessToken = getProperty('MODRINTH_TOKEN') as String
             projectId = "6pku8gW1"
-            minecraftVersionList("26.4")
+            minecraftVersionList("26.4, 26.4.1")
         }
     }
 
@@ -276,7 +276,7 @@ publishMods {
         curseforge {
             accessToken = getProperty('CURSEFORGE_TOKEN') as String
             projectId = "782147"
-            minecraftVersionList("26.4")
+            minecraftVersionList("26.4, 26.4.1")
             client = true
             server = true
             javaVersions.add(JavaVersion.VERSION_25)
