@@ -89,11 +89,11 @@ dependencies {
 		exclude(group: "net.fabricmc.fabric-api")
 	}
 
-	// REI integration (TODO UPDATE TO 26.4.x)
+	// REI integration
 	compileOnly "me.shedaniel.cloth:basic-math:0.6.1"
-	compileOnly "dev.architectury:architectury-fabric:23.1.2"
-	compileOnly "me.shedaniel:RoughlyEnoughItems-api-fabric:26.3.824"
-	compileOnly "me.shedaniel:RoughlyEnoughItems-default-plugin-fabric:26.3.824"
+	compileOnly "dev.architectury:architectury-fabric:23.3.4"
+	compileOnly "me.shedaniel:RoughlyEnoughItems-api-fabric:26.4.827"
+	compileOnly "me.shedaniel:RoughlyEnoughItems-default-plugin-fabric:26.4.827"
 
     //JEI integration
 	compileOnly "mezz.jei:jei-26.4-common-api:32.5.0.12"
