@@ -155,11 +155,11 @@ dependencies {
     // For all intends and purposes: You can treat this dependency as if it is a normal library you would use.
     implementation "net.neoforged:neoforge:${neo_version}"
 
-    // REI integration (TODO UPDATE TO 26.4.x)
+    // REI integration
     compileOnly "me.shedaniel.cloth:basic-math:0.6.1"
     compileOnly "dev.architectury:architectury-neoforge:23.3.4"
-    compileOnly "me.shedaniel:RoughlyEnoughItems-api-neoforge:26.3.824"
-    compileOnly "me.shedaniel:RoughlyEnoughItems-default-plugin-neoforge:26.3.824"
+    compileOnly "me.shedaniel:RoughlyEnoughItems-api-neoforge:26.4.827"
+    compileOnly "me.shedaniel:RoughlyEnoughItems-default-plugin-neoforge:26.4.827"
     compileOnly "me.shedaniel:REIPluginCompatibilities-forge-annotations:12.+"
 
     // JEI integration
