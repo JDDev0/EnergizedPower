@@ -197,8 +197,8 @@ public class InventoryCoalEngineItem extends EnergizedPowerEnergyItem implements
         //"< items.size()": Ignore armor and offhand slots
         for(int i = 9;i < inventory.getNonEquipmentItems().size();i++) {
             ItemStack testItemStack = inventory.getItem(i);
-            int energyProduction = (int)(ItemStackUtils.getItemBurnDuration(testItemStack, level, player, itemStack) *
-                    ItemStackUtils.getItemBurnSpeedMultiplier(testItemStack, level, player, itemStack));
+            int energyProduction = (int)(ItemStackUtils.getItemBurnDuration(testItemStack, level, itemStack) *
+                    ItemStackUtils.getItemBurnSpeedMultiplier(testItemStack, level, itemStack));
             if(energyProduction <= 0)
                 continue;
 

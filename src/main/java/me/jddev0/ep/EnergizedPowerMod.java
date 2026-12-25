@@ -24,6 +24,7 @@ import me.jddev0.ep.recipe.*;
 import me.jddev0.ep.screen.*;
 import me.jddev0.ep.villager.EPPoiTypes;
 import me.jddev0.ep.villager.EPVillagerProfessions;
+import me.jddev0.ep.world.EPLootContextParamSets;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -43,6 +44,7 @@ public class EnergizedPowerMod {
         ModConfigs.registerConfigs(true);
 
         EPDataComponentTypes.register(modEventBus);
+        EPLootContextParamSets.register(modEventBus);
 
         EPItems.register(modEventBus);
         EPBlocks.register(modEventBus);
