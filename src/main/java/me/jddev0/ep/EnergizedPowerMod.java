@@ -22,6 +22,7 @@ import me.jddev0.ep.registry.EPRegistries;
 import me.jddev0.ep.screen.EPMenuTypes;
 import me.jddev0.ep.villager.EPPoiTypes;
 import me.jddev0.ep.villager.EPVillagerProfessions;
+import me.jddev0.ep.world.EPLootContextParamSets;
 import me.jddev0.ep.world.gen.ModWorldGeneration;
 import net.fabricmc.api.ModInitializer;
 
@@ -41,6 +42,7 @@ public class EnergizedPowerMod implements ModInitializer {
         ModConfigs.registerConfigs(true);
 
         EPDataComponentTypes.register();
+        EPLootContextParamSets.register();
 
         EPRegistries.register();
 
