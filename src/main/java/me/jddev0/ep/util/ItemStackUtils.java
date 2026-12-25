@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
+import me.jddev0.ep.world.EPLootContextParamSets;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
@@ -109,25 +110,21 @@ public final class ItemStackUtils {
         return ResolvableFloat.getFromItem(fuelItem, DataComponents.COOKING_FUEL, CookingFuel::speedMultiplier, lootContext, 1.f);
     }
 
-    public static int getItemBurnDuration(ItemStack fuelItem, ServerLevel level, Entity entity, ItemStack toolItemStack) {
+    public static int getItemBurnDuration(ItemStack fuelItem, ServerLevel level, ItemStack toolItemStack) {
         LootContext lootContext = new LootContext.Builder(
                 new LootParams.Builder(level)
-                        .withParameter(LootContextParams.TARGET_ENTITY, entity)
-                        .withParameter(LootContextParams.INTERACTING_ENTITY, entity)
                         .withParameter(LootContextParams.TOOL, toolItemStack)
-                        .create(LootContextParamSets.ENTITY_INTERACT)
+                        .create(EPLootContextParamSets.TOOL_USAGE)
         ).create(Optional.empty());
 
         return ResolvableInt.getFromItem(fuelItem, DataComponents.COOKING_FUEL, CookingFuel::burnTime, lootContext, 0);
     }
 
-    public static float getItemBurnSpeedMultiplier(ItemStack fuelItem, ServerLevel level, Entity entity, ItemStack toolItemStack) {
+    public static float getItemBurnSpeedMultiplier(ItemStack fuelItem, ServerLevel level, ItemStack toolItemStack) {
         LootContext lootContext = new LootContext.Builder(
                 new LootParams.Builder(level)
-                        .withParameter(LootContextParams.TARGET_ENTITY, entity)
-                        .withParameter(LootContextParams.INTERACTING_ENTITY, entity)
                         .withParameter(LootContextParams.TOOL, toolItemStack)
-                        .create(LootContextParamSets.ENTITY_INTERACT)
+                        .create(EPLootContextParamSets.TOOL_USAGE)
         ).create(Optional.empty());
 
         return ResolvableFloat.getFromItem(fuelItem, DataComponents.COOKING_FUEL, CookingFuel::speedMultiplier, lootContext, 1.f);
