@@ -253,7 +253,8 @@ public class CoalEngineBlockEntity
 
             ItemStack item = inventory.getItem(0);
 
-            int energyProduction = ItemStackUtils.getItemBurnDuration(item, serverLevel, blockEntity);
+            int energyProduction = (int)(ItemStackUtils.getItemBurnDuration(item, serverLevel, blockEntity) *
+                    ItemStackUtils.getItemBurnSpeedMultiplier(item, serverLevel, blockEntity));
             energyProduction = (int)(energyProduction * ENERGY_PRODUCTION_MULTIPLIER *
                     blockEntity.upgradeModuleInventory.getModifierEffectProduct(UpgradeModuleModifier.ENERGY_PRODUCTION));
             if(blockEntity.progress == 0)
