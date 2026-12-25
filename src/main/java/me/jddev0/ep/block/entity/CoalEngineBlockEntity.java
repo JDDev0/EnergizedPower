@@ -262,7 +262,9 @@ public class CoalEngineBlockEntity
 
             //Change max progress if item would output more than max extract
             if(blockEntity.maxProgress == 0) {
-                if(energyProduction / 100 <= blockEntity.limitingEnergyStorage.getMaxExtract())
+                if(energyProduction < 100)
+                    blockEntity.maxProgress = (int)energyProduction;
+                else if(energyProduction / 100 <= blockEntity.limitingEnergyStorage.getMaxExtract())
                     blockEntity.maxProgress = 100;
                 else
                     blockEntity.maxProgress = (int)Math.ceil((double)energyProduction / blockEntity.limitingEnergyStorage.getMaxExtract());
