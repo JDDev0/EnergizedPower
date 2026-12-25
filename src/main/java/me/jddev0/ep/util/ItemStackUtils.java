@@ -16,6 +16,7 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.providers.number.floats.ResolvableFloat;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.loot.NeoForgeLootContextParams;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -89,6 +90,7 @@ public final class ItemStackUtils {
                         .withParameter(LootContextParams.BLOCK_ENTITY, blockEntity)
                         .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(blockEntity.getBlockPos()))
                         .withParameter(LootContextParams.CONTAINER, DUMMY_SLOT_PROVIDER_FOR_LOOT_CONTEXT)
+                        .withOptionalParameter(NeoForgeLootContextParams.QUERIED_STACK, fuelItem.isEmpty()?null:fuelItem)
                         .create(LootContextParamSets.CONTAINER_PROCESS)
         ).create(Optional.empty());
 
@@ -102,6 +104,7 @@ public final class ItemStackUtils {
                         .withParameter(LootContextParams.BLOCK_ENTITY, blockEntity)
                         .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(blockEntity.getBlockPos()))
                         .withParameter(LootContextParams.CONTAINER, DUMMY_SLOT_PROVIDER_FOR_LOOT_CONTEXT)
+                        .withOptionalParameter(NeoForgeLootContextParams.QUERIED_STACK, fuelItem.isEmpty()?null:fuelItem)
                         .create(LootContextParamSets.CONTAINER_PROCESS)
         ).create(Optional.empty());
 
