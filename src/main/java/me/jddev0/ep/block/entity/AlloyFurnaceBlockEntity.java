@@ -54,6 +54,8 @@ public class AlloyFurnaceBlockEntity
     private int litDuration;
     private int maxLitDuration;
 
+    private float fuelSpeedMultiplier;
+
     protected List<Ingredient> ingredientsOfRecipes = new ArrayList<>();
 
     private final Predicate<Integer> canOutput = i -> {
@@ -165,6 +167,7 @@ public class AlloyFurnaceBlockEntity
         view.putInt("recipe.max_progress", maxProgress);
         view.putInt("recipe.lit_duration", litDuration);
         view.putInt("recipe.max_lit_duration", maxLitDuration);
+        view.putFloat("recipe.fuel_speed_multiplier", fuelSpeedMultiplier);
     }
 
     @Override
@@ -175,6 +178,7 @@ public class AlloyFurnaceBlockEntity
         maxProgress = view.getIntOr("recipe.max_progress", 0);
         litDuration = view.getIntOr("recipe.lit_duration", 0);
         maxLitDuration = view.getIntOr("recipe.max_lit_duration", 0);
+        fuelSpeedMultiplier = view.getFloatOr("recipe.fuel_speed_multiplier", 1.f);
     }
 
     public static void tick(Level level, BlockPos blockPos, BlockState state, AlloyFurnaceBlockEntity blockEntity) {
@@ -189,6 +193,7 @@ public class AlloyFurnaceBlockEntity
 
             if(blockEntity.litDuration <= 0) {
                 blockEntity.maxLitDuration = 0;
+                blockEntity.updateFuelSpeedMultiplier(1.f);
                 hasNotEnoughFuel = true;
             }
 
@@ -208,10 +213,13 @@ public class AlloyFurnaceBlockEntity
                     blockEntity.onHasEnoughFuel();
                     hasNotEnoughFuel = false;
 
+                    blockEntity.updateFuelSpeedMultiplier(ItemStackUtils.getItemBurnSpeedMultiplier(item, serverLevel, blockEntity));
                     if(item.getCraftingRemainder() != null)
                         blockEntity.itemHandler.setStackInSlot(3, ItemStackUtils.fromNullableItemStackTemplate(item.getCraftingRemainder()));
                     else
                         blockEntity.itemHandler.extractItem(3, 1);
+                }else {
+                    blockEntity.updateFuelSpeedMultiplier(1.f);
                 }
             }
 
@@ -245,7 +253,7 @@ public class AlloyFurnaceBlockEntity
             }
 
             if(blockEntity.maxProgress <= 0)
-                blockEntity.maxProgress = Math.max(1, (int)(recipe.get().value().getTicks() * RECIPE_DURATION_MULTIPLIER));
+                blockEntity.maxProgress = Math.max(1, (int)(recipe.get().value().getTicks() * RECIPE_DURATION_MULTIPLIER / blockEntity.fuelSpeedMultiplier));
         }else {
             blockEntity.resetProgress();
             setChanged(level, blockPos, state);
@@ -362,6 +370,18 @@ public class AlloyFurnaceBlockEntity
     private void resetProgress() {
         progress = 0;
         maxProgress = 0;
+    }
+
+    protected void updateFuelSpeedMultiplier(float speedMultiplier) {
+        float oldSpeedMultiplier = this.fuelSpeedMultiplier;
+        this.fuelSpeedMultiplier = speedMultiplier;
+
+        if(oldSpeedMultiplier != this.fuelSpeedMultiplier && this.maxProgress > 0) {
+            int currentMaxProgress = this.maxProgress;
+
+            this.maxProgress = (int)(this.maxProgress * oldSpeedMultiplier / speedMultiplier);
+            this.progress = this.progress * this.maxProgress / currentMaxProgress;
+        }
     }
 
     protected void syncIngredientListToPlayer(Player player) {
