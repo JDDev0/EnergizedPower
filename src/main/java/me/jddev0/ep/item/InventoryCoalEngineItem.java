@@ -207,7 +207,9 @@ public class InventoryCoalEngineItem extends EnergizedPowerEnergyItem implements
             itemStack.set(EPDataComponentTypes.PROGRESS, 0);
 
             //Change max progress if item would output more than max extract
-            if(energyProduction / 100 <= MAX_EXTRACT)
+            if(energyProduction < 100)
+                itemStack.set(EPDataComponentTypes.MAX_PROGRESS, energyProduction);
+            else if(energyProduction / 100 <= MAX_EXTRACT)
                 itemStack.set(EPDataComponentTypes.MAX_PROGRESS, 100);
             else
                 itemStack.set(EPDataComponentTypes.MAX_PROGRESS, (int)Math.ceil((double)energyProduction / MAX_EXTRACT));
