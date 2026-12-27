@@ -106,9 +106,9 @@ dependencies {
 	//TODO re-enable
 	//compileOnly "dev.emi:emi-fabric:1.1.8+1.21:api"
 
-	// CCTweaked integration (TODO UPDATE TO 26.4.x)
-	compileOnly "cc.tweaked:cc-tweaked-26.3-core-api:1.120.2"
-	compileOnly "cc.tweaked:cc-tweaked-26.3-fabric-api:1.120.2"
+	// CCTweaked integration
+	compileOnly "cc.tweaked:cc-tweaked-26.4.1-core-api:1.123.0"
+	compileOnly "cc.tweaked:cc-tweaked-26.4.1-fabric-api:1.123.0"
 }
 
 processResources {
