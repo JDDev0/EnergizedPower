@@ -176,9 +176,9 @@ dependencies {
     // Curios Continuation integration
     compileOnly "top.theillusivec4.curios:curios-neoforge:18.0.0-beta.2+26.4"
 
-    // CCTweaked integration (TODO UPDATE TO 26.4.x)
-    compileOnly "cc.tweaked:cc-tweaked-26.3-core-api:1.120.2"
-    compileOnly "cc.tweaked:cc-tweaked-26.3-forge-api:1.120.2"
+    // CCTweaked integration
+    compileOnly "cc.tweaked:cc-tweaked-26.4.1-core-api:1.123.0"
+    compileOnly "cc.tweaked:cc-tweaked-26.4.1-forge-api:1.123.0"
 
     // For more info...
     // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
